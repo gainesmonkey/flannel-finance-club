@@ -244,12 +244,12 @@ function bindEvents() {
   document.getElementById("close-modal-btn").addEventListener("click", closeUnlockModal);
 
   document.getElementById("modal-stripe-btn").addEventListener("click", () => {
-    if (STRIPE_CHECKOUT_URL.includes("buy.stripe.com")) {
-      window.open(STRIPE_CHECKOUT_URL, "_blank", "noopener");
+    if (STRIPE_CHECKOUT_URL && !STRIPE_CHECKOUT_URL.includes("#founding-checkout")) {
+      window.location.href = STRIPE_CHECKOUT_URL;
     } else {
       const fb = document.getElementById("code-feedback");
       fb.style.color = "#24553a";
-      fb.textContent = "Preview Mode: Enter code FLANNEL2026 on the right to unlock all 6 missions immediately while we attach your live Stripe link.";
+      fb.textContent = "Checkout is being configured. Please check back in a moment.";
     }
   });
 
@@ -266,7 +266,7 @@ function bindEvents() {
       setTimeout(closeUnlockModal, 800);
     } else {
       fb.style.color = "#b83227";
-      fb.textContent = "Code not recognized. Check your certificate or try FLANNEL2026.";
+      fb.textContent = "Code not recognized. Check your Founding Family confirmation email or gift certificate.";
     }
   });
 
