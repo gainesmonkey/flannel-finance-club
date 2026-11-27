@@ -1,37 +1,147 @@
 import { CREW } from "./characters.js";
 import { mountMission } from "./missions.js";
+import { ADULT_LABS, mountAdultLab } from "./adults.js";
+import { DAILY_CHALLENGES, LOCKER_ITEMS, getDailyChallenge, getTodayDateKey, getYesterdayDateKey } from "./daily.js";
 import { initCertificateStudio } from "./gift-cert.js";
 
 // Live $29 Founding Family Pass checkout (hosted in GHL on join.flannelfinanceclub.com)
 const STRIPE_CHECKOUT_URL = "https://join.flannelfinanceclub.com/founding-family";
 const VALID_CODES = new Set(["FLANNEL2026", "MONTEY2026", "CHRISTMAS2026"]);
-const STORAGE_KEY = "flannel_finance_club_v1";
+const STORAGE_KEY = "flannel_finance_club_v2";
+const LEGACY_STORAGE_KEY = "flannel_finance_club_v1";
 
-const defaultState = {
-  coins: 0,
-  completedMissions: [],
-  unlocked: false
+const PORTAL_META = {
+  kids: {
+    label: "Kids Clubhouse (Ages 6 to 11)",
+    navLabel: "6 Kids Missions",
+    eyebrow: "Kids Clubhouse | Ages 6 to 11",
+    heroTitle: "Play real money games with 6 flannel-wearing monkeys.",
+    heroDesc:
+      "Bright, zero-jargon money adventures built for ages 6 to 11. Zap sneaky monthly traps with Montey, fill Mina's 3 glass jars, grow Ollie's Magic Banana Grove, and run Chico's Lemonade & Cocoa Stand.",
+    freeCta: "Play Mission 1 Free (Sneaky Coin Patrol)",
+    spotlightSub: "Sneaky Coin Patrol Host (Ages 6 to 11)",
+    progressHeading: "Kids Clubhouse Progress (Ages 6 to 11)",
+    progressSub: "Complete all 6 kid-friendly missions to earn all 6 Flannel Badges, S-Rank Medals, and Banana Coins.",
+    missionsEyebrow: "Kids Clubhouse | Ages 6 to 11",
+    missionsHeading: "Choose a Kids Mission",
+    missionsSub: "Mission 1 (Montey's Sneaky Coin Patrol) is 100% free and endlessly replayable! Unlock all 6 Kids missions, 6 Teens missions, and 4 Parent Labs with one $29 Family Pass.",
+    totalBadges: 6
+  },
+  teens: {
+    label: "Teens Lounge (Ages 12 to 17)",
+    navLabel: "6 Teens Missions",
+    eyebrow: "Teens Lounge | Ages 12 to 17",
+    heroTitle: "Real money smarts for kids, teens, and the parents paying the bills.",
+    heroDesc:
+      "Street-smart, replayable financial arcade for ages 12 to 17. Race a 60-second Bank Statement Takedown, survive 50/30/20 surprise bills, crush a 5-day Side Hustle Sim, and dodge 24% APR & 72-month car traps.",
+    freeCta: "Play Mission 1 Free (60-Sec Statement Takedown)",
+    spotlightSub: "60-Second Bank Statement Takedown Host",
+    progressHeading: "Teens Lounge Arcade Progress (Ages 12 to 17)",
+    progressSub: "Beat randomized missions to log high scores, earn S/A/B Rank Medals, and stack Banana Coins.",
+    missionsEyebrow: "Teens Lounge | Ages 12 to 17",
+    missionsHeading: "Choose a Teens Arcade Mission",
+    missionsSub: "Mission 1 (Montey's 60-Second Bank Statement Takedown) is free with randomized statements every run! Unlock all 12 kid/teen missions plus 4 After Hours Adult Labs for $29 once.",
+    totalBadges: 6
+  },
+  adults: {
+    label: "After Hours: Adults Only",
+    navLabel: "4 Parent Labs",
+    eyebrow: "After Hours: Parents Lounge (Included Free in the $29 Family Pass)",
+    heroTitle: "Real household money labs without the Wall Street suits.",
+    heroDesc:
+      "Built for Mom and Dad after bedtime. Audit sneaky subscriptions for a printable Weekend Cancel Hitlist, test Coast-FIRE & 529 plans, run Debt Avalanche vs. Snowball math, and grab honest Kid Money Scripts.",
+    freeCta: "Open Free Household Leak Audit Lab",
+    spotlightSub: "After Hours Host & Weekend Cancel Hitlist Guide",
+    progressHeading: "After Hours: Parents Lounge Progress",
+    progressSub: "4 genuine household money labs included free inside the same $29 Founding Family Pass.",
+    missionsEyebrow: "After Hours: Adults Only",
+    missionsHeading: "Parents Money Labs",
+    missionsSub: "Lab 1 (The Household Leak & Lifestyle Creep Audit) is 100% free to run right now. Unlock all 4 Adult Labs plus all Kids and Teens missions with one $29 Founding Family Pass.",
+    totalBadges: 4
+  }
 };
+
+function makeDefaultState() {
+  return {
+    portal: "teens",
+    coins: 0,
+    unlocked: false,
+    completed: {
+      kids: [],
+      teens: [],
+      adults: []
+    },
+    bestScores: {},
+    bestRanks: {},
+    dailyStreak: 0,
+    lastDailyDate: "",
+    dailySolved: {},
+    ownedLocker: ["title-plaid-rookie"],
+    equippedLocker: "title-plaid-rookie"
+  };
+}
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...defaultState };
-    const parsed = JSON.parse(raw);
-    return {
-      coins: Number(parsed.coins) || 0,
-      completedMissions: Array.isArray(parsed.completedMissions) ? parsed.completedMissions : [],
-      unlocked: Boolean(parsed.unlocked)
-    };
+    if (raw) {
+      const p = JSON.parse(raw);
+      const base = makeDefaultState();
+      return {
+        ...base,
+        portal: ["kids", "teens", "adults"].includes(p.portal) ? p.portal : "teens",
+        coins: Number(p.coins) || 0,
+        unlocked: Boolean(p.unlocked),
+        completed: {
+          kids: Array.isArray(p.completed?.kids) ? p.completed.kids : [],
+          teens: Array.isArray(p.completed?.teens) ? p.completed.teens : [],
+          adults: Array.isArray(p.completed?.adults) ? p.completed.adults : []
+        },
+        bestScores: p.bestScores && typeof p.bestScores === "object" ? p.bestScores : {},
+        bestRanks: p.bestRanks && typeof p.bestRanks === "object" ? p.bestRanks : {},
+        dailyStreak: Number(p.dailyStreak) || 0,
+        lastDailyDate: typeof p.lastDailyDate === "string" ? p.lastDailyDate : "",
+        dailySolved: p.dailySolved && typeof p.dailySolved === "object" ? p.dailySolved : {},
+        ownedLocker: Array.isArray(p.ownedLocker) && p.ownedLocker.length ? p.ownedLocker : ["title-plaid-rookie"],
+        equippedLocker: typeof p.equippedLocker === "string" ? p.equippedLocker : "title-plaid-rookie"
+      };
+    }
+
+    // Migrate v1 state gracefully if present
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw);
+      const migrated = makeDefaultState();
+      migrated.coins = Number(legacy.coins) || 0;
+      migrated.unlocked = Boolean(legacy.unlocked);
+      if (Array.isArray(legacy.completedMissions)) {
+        migrated.completed.teens = [...legacy.completedMissions];
+      }
+      return migrated;
+    }
+    return makeDefaultState();
   } catch {
-    return { ...defaultState };
+    return makeDefaultState();
   }
 }
 
 let state = loadState();
+let activeStageCleanup = null;
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function cleanupStage() {
+  if (typeof activeStageCleanup === "function") {
+    activeStageCleanup();
+    activeStageCleanup = null;
+  }
+}
+
+function rankBetter(a, b) {
+  const order = { S: 3, A: 2, B: 1 };
+  return (order[a] || 0) >= (order[b] || 0) ? a : b;
 }
 
 // Auto-unlock when returning from Stripe checkout (?access=founding2026)
@@ -40,11 +150,13 @@ function checkUrlUnlock() {
   if (params.get("access") === "founding2026") {
     state.unlocked = true;
     saveState();
+    renderAll();
     switchView("certificate");
   }
 }
 
 function switchView(viewName) {
+  cleanupStage();
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
 
@@ -57,6 +169,21 @@ function switchView(viewName) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function setPortal(portal) {
+  if (!["kids", "teens", "adults"].includes(portal)) return;
+  cleanupStage();
+  state.portal = portal;
+  saveState();
+  document.body.dataset.portal = portal;
+
+  const stage = document.getElementById("mission-stage");
+  const selector = document.getElementById("mission-selector-grid");
+  if (stage) stage.classList.add("hidden");
+  if (selector) selector.classList.remove("hidden");
+
+  renderAll();
+}
+
 function openUnlockModal() {
   document.getElementById("unlock-modal").classList.remove("hidden");
   document.getElementById("code-feedback").textContent = "";
@@ -66,9 +193,47 @@ function closeUnlockModal() {
   document.getElementById("unlock-modal").classList.add("hidden");
 }
 
+function renderPortalChrome() {
+  const portal = state.portal;
+  const meta = PORTAL_META[portal];
+  document.body.dataset.portal = portal;
+
+  document.querySelectorAll("[data-portal]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.portal === portal);
+  });
+
+  document.getElementById("nav-missions-btn").textContent = meta.navLabel;
+  document.getElementById("hero-eyebrow").textContent = meta.eyebrow;
+  document.getElementById("hero-title").textContent = meta.heroTitle;
+  document.getElementById("hero-desc").textContent = meta.heroDesc;
+  document.getElementById("hero-play-free-btn").textContent = meta.freeCta;
+  document.getElementById("hero-spotlight-sub").textContent = meta.spotlightSub;
+
+  document.getElementById("home-progress-heading").textContent = meta.progressHeading;
+  document.getElementById("home-progress-sub").textContent = meta.progressSub;
+
+  document.getElementById("missions-eyebrow").textContent = meta.missionsEyebrow;
+  document.getElementById("missions-heading").textContent = meta.missionsHeading;
+  document.getElementById("missions-sub").textContent = meta.missionsSub;
+
+  const isAdults = portal === "adults";
+  document.getElementById("adults-bedtime-banner").classList.toggle("hidden", !isAdults);
+  document.getElementById("missions-adults-banner").classList.toggle("hidden", !isAdults);
+}
+
 function renderTopStats() {
+  const portal = state.portal;
+  const meta = PORTAL_META[portal];
+  const completedList = state.completed[portal] || [];
+
   document.getElementById("coin-count").textContent = state.coins;
-  document.getElementById("badge-count").textContent = state.completedMissions.length;
+  document.getElementById("locker-coin-balance").textContent = state.coins;
+  document.getElementById("streak-count").textContent = state.dailyStreak;
+  document.getElementById("badge-count").textContent = completedList.length;
+  document.getElementById("badge-total").textContent = meta.totalBadges;
+
+  const equipped = LOCKER_ITEMS.find((i) => i.id === state.equippedLocker) || LOCKER_ITEMS[0];
+  document.getElementById("equipped-title-pill").textContent = `${equipped.name} | ${equipped.badge}`;
 
   const passBtn = document.getElementById("pass-status-btn");
   if (state.unlocked) {
@@ -79,24 +244,172 @@ function renderTopStats() {
     passBtn.classList.remove("unlocked");
   }
 
-  const count = state.completedMissions.length;
-  document.getElementById("home-progress-text").textContent = `${count} of 6 Badges Earned`;
-  document.getElementById("home-progress-bar").style.width = `${Math.round((count / 6) * 100)}%`;
+  const count = completedList.length;
+  const total = meta.totalBadges;
+  document.getElementById("home-progress-text").textContent = `${count} of ${total} ${portal === "adults" ? "Labs" : "Badges"} Earned`;
+  document.getElementById("home-progress-bar").style.width = `${Math.round((count / total) * 100)}%`;
+}
+
+function renderDailyChallenge() {
+  const panel = document.getElementById("daily-challenge-panel");
+  const portal = state.portal;
+  const { dateKey, challenge } = getDailyChallenge(portal);
+  const solvedKey = `${dateKey}-${portal}`;
+  const isSolved = Boolean(state.dailySolved[solvedKey]);
+  const hostCrew = CREW.find((c) => c.name === challenge.host) || CREW[0];
+
+  panel.innerHTML = `
+    <div class="daily-head">
+      <div class="daily-host-wrap">
+        <img src="${hostCrew.image}" alt="${hostCrew.name}" class="daily-avatar" />
+        <div>
+          <span class="eyebrow dark">Daily Flannel Money Challenge | ${dateKey} | ${PORTAL_META[portal].label}</span>
+          <h2 style="margin:2px 0 0;">${hostCrew.name}'s Daily Brain Spark (+50 Coins)</h2>
+        </div>
+      </div>
+      <div class="daily-streak-box">
+        <span>Daily Streak</span>
+        <strong>${state.dailyStreak} ${state.dailyStreak === 1 ? "Day" : "Days"}</strong>
+      </div>
+    </div>
+
+    <p class="daily-question">${challenge.question}</p>
+
+    ${
+      isSolved
+        ? `
+          <div class="daily-solved-box">
+            <strong>Cleared for Today!</strong> You claimed +50 Banana Coins for the ${PORTAL_META[portal].label} Daily Challenge. Switch portals for another daily puzzle or come back tomorrow to grow your streak!
+          </div>
+        `
+        : `
+          <div class="choice-grid">
+            ${challenge.options
+              .map(
+                (opt, i) => `
+              <button class="choice-btn" data-daily-opt="${i}">${opt.text}</button>
+            `
+              )
+              .join("")}
+          </div>
+          <div id="daily-feedback" class="small-note" style="font-weight:700;"></div>
+        `
+    }
+  `;
+
+  if (!isSolved) {
+    panel.querySelectorAll("[data-daily-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const opt = challenge.options[Number(btn.dataset.dailyOpt)];
+        const fb = panel.querySelector("#daily-feedback");
+        if (opt.ok) {
+          state.dailySolved[solvedKey] = true;
+          state.coins += 50;
+          const today = getTodayDateKey();
+          const yesterday = getYesterdayDateKey();
+          if (state.lastDailyDate !== today) {
+            state.dailyStreak = state.lastDailyDate === yesterday ? state.dailyStreak + 1 : 1;
+            state.lastDailyDate = today;
+          }
+          saveState();
+          renderTopStats();
+          renderLocker();
+          renderDailyChallenge();
+        } else {
+          fb.style.color = "#b83227";
+          fb.textContent = opt.tip;
+        }
+      });
+    });
+  }
 }
 
 function renderHomeCrewStrip() {
   const strip = document.getElementById("home-crew-strip");
+  const portal = state.portal;
+
+  if (portal === "adults") {
+    strip.classList.add("adults-strip");
+    strip.innerHTML = ADULT_LABS.map((lab) => {
+      const done = (state.completed.adults || []).includes(`adult-${lab.id}`);
+      const canPlay = lab.freeLab || state.unlocked;
+      return `
+        <button class="mini-crew-card ${done ? "completed" : ""}" data-launch-lab="${lab.id}">
+          <img src="assets/characters/${lab.hostId}.jpg" alt="${lab.hostName}" />
+          <strong>${lab.title}</strong>
+          <span>Hosted by ${lab.hostName}</span>
+          <div class="mini-status">${done ? "Lab Logged" : lab.freeLab ? "FREE Preview Lab" : canPlay ? "Ready to Run" : "Founding Pass"}</div>
+        </button>
+      `;
+    }).join("");
+    return;
+  }
+
+  strip.classList.remove("adults-strip");
   strip.innerHTML = CREW.map((c) => {
-    const done = state.completedMissions.includes(c.id);
+    const done = (state.completed[portal] || []).includes(c.id);
+    const rank = state.bestRanks[`${portal}-${c.id}`];
+    const pData = c.portals[portal] || c.portals.teens;
     return `
       <button class="mini-crew-card ${done ? "completed" : ""}" data-launch-mission="${c.id}">
         <img src="${c.image}" alt="${c.name}" />
-        <strong>${c.name}</strong>
-        <span>${c.species}</span>
+        <strong>${c.name} ${rank ? `<span class="inline-rank rank-${rank.toLowerCase()}">${rank}</span>` : ""}</strong>
+        <span>${pData.missionTitle.replace(`${c.name}'s `, "")}</span>
         <div class="mini-status">${done ? "Badge Earned" : c.freeMission ? "Free Mission" : state.unlocked ? "Ready to Play" : "Founding Pass"}</div>
       </button>
     `;
   }).join("");
+}
+
+function renderLocker() {
+  const grid = document.getElementById("locker-grid");
+  grid.innerHTML = LOCKER_ITEMS.map((item) => {
+    const owned = state.ownedLocker.includes(item.id);
+    const equipped = state.equippedLocker === item.id;
+    const canAfford = state.coins >= item.cost;
+    return `
+      <article class="locker-card ${equipped ? "equipped" : owned ? "owned" : ""}">
+        <div class="locker-top">
+          <span class="mission-badge-tag ${equipped ? "done" : ""}">${equipped ? "Equipped" : item.badge}</span>
+          <strong class="locker-cost">${item.cost === 0 ? "Starter" : `${item.cost} Coins`}</strong>
+        </div>
+        <h3 style="margin:6px 0 4px;">${item.name}</h3>
+        <p class="small-note" style="margin:0 0 12px; flex:1;">${item.desc}</p>
+        ${
+          equipped
+            ? `<button class="btn btn-secondary btn-block" disabled>Active Clubhouse Title</button>`
+            : owned
+            ? `<button class="btn btn-primary btn-block" data-equip-locker="${item.id}">Equip Title</button>`
+            : `<button class="btn ${canAfford ? "btn-primary" : "btn-ghost"} btn-block" data-buy-locker="${item.id}" ${canAfford ? "" : "disabled"}>
+                ${canAfford ? `Unlock (${item.cost} Coins)` : `Need ${item.cost - state.coins} More Coins`}
+              </button>`
+        }
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-buy-locker]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = LOCKER_ITEMS.find((i) => i.id === btn.dataset.buyLocker);
+      if (!item || state.coins < item.cost || state.ownedLocker.includes(item.id)) return;
+      state.coins -= item.cost;
+      state.ownedLocker.push(item.id);
+      state.equippedLocker = item.id;
+      saveState();
+      renderTopStats();
+      renderLocker();
+    });
+  });
+
+  grid.querySelectorAll("[data-equip-locker]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!state.ownedLocker.includes(btn.dataset.equipLocker)) return;
+      state.equippedLocker = btn.dataset.equipLocker;
+      saveState();
+      renderTopStats();
+      renderLocker();
+    });
+  });
 }
 
 function renderCrewCards() {
@@ -112,10 +425,14 @@ function renderCrewCards() {
           <div class="crew-meta">
             <h2>${c.name}</h2>
             <div class="crew-species">${c.species} | ${c.role}</div>
-            <p class="crew-power"><strong>${c.superpowerTitle}:</strong> ${c.superpowerDesc}</p>
+            <p class="crew-catchphrase">"${c.catchphrase}"</p>
+            <div class="origin-box">
+              <strong>How They Ended Up in Flannel:</strong>
+              <p>${c.originStory}</p>
+            </div>
           </div>
           <div class="crew-card-actions">
-            <button class="btn btn-ghost" data-flip="${c.id}">Flip Wildlife Card</button>
+            <button class="btn btn-ghost" data-flip="${c.id}">Flip: Wildlife &amp; Skills</button>
             <button class="btn btn-primary" data-launch-mission="${c.id}">Play Mission</button>
           </div>
         </div>
@@ -128,10 +445,12 @@ function renderCrewCards() {
             <li><strong>Habitat:</strong> ${c.wildlife.habitat}</li>
             <li><strong>Diet:</strong> ${c.wildlife.diet}</li>
             <li><strong>Wild Superpower:</strong> ${c.wildlife.wildTrait}</li>
-            <li><strong>Money Connection:</strong> ${c.wildlife.moneyLink}</li>
+            <li><strong>Kids (6 to 11):</strong> ${c.portals.kids.superpowerDesc}</li>
+            <li><strong>Teens (12 to 17):</strong> ${c.portals.teens.superpowerDesc}</li>
+            <li><strong>After Hours Adults:</strong> ${c.portals.adults.superpowerDesc}</li>
           </ul>
           <div class="crew-card-actions">
-            <button class="btn btn-secondary" data-flip="${c.id}">Back to Portrait</button>
+            <button class="btn btn-secondary" data-flip="${c.id}">Back to Origin Story</button>
           </div>
         </div>
       </div>
@@ -148,23 +467,56 @@ function renderCrewCards() {
 
 function renderMissionSelector() {
   const grid = document.getElementById("mission-selector-grid");
+  const portal = state.portal;
+
+  if (portal === "adults") {
+    grid.classList.add("adults-lab-grid");
+    grid.innerHTML = ADULT_LABS.map((lab, idx) => {
+      const done = (state.completed.adults || []).includes(`adult-${lab.id}`);
+      const canPlay = lab.freeLab || state.unlocked;
+      return `
+        <article class="mission-tile ${done ? "completed" : ""}">
+          <div class="mission-tile-head">
+            <img src="assets/characters/${lab.hostId}.jpg" alt="${lab.hostName}" />
+            <div>
+              <span class="mission-badge-tag ${done ? "done" : canPlay ? "" : "locked"}">
+                ${done ? "Lab Completed" : lab.freeLab ? "FREE Parent Lab #1" : canPlay ? `Lab ${idx + 1} Ready` : `Lab ${idx + 1} | Founding Pass`}
+              </span>
+              <h3 style="margin: 4px 0 0;">${lab.title}</h3>
+            </div>
+          </div>
+          <p class="small-note" style="margin:0; flex:1;">Hosted by <strong>${lab.hostName}</strong>. ${lab.summary}</p>
+          <button class="btn ${canPlay ? "btn-primary" : "btn-ghost"} btn-block" data-launch-lab="${lab.id}">
+            ${done ? "Open Lab Again" : canPlay ? "Launch Adult Lab" : "Unlock with Founding Pass ($29)"}
+          </button>
+        </article>
+      `;
+    }).join("");
+    return;
+  }
+
+  grid.classList.remove("adults-lab-grid");
   grid.innerHTML = CREW.map((c, idx) => {
-    const done = state.completedMissions.includes(c.id);
+    const done = (state.completed[portal] || []).includes(c.id);
     const canPlay = c.freeMission || state.unlocked;
+    const pData = c.portals[portal] || c.portals.teens;
+    const scoreKey = `${portal}-${c.id}`;
+    const best = state.bestScores[scoreKey] || 0;
+    const rank = state.bestRanks[scoreKey] || "";
     return `
       <article class="mission-tile ${done ? "completed" : ""}">
         <div class="mission-tile-head">
           <img src="${c.image}" alt="${c.name}" />
           <div>
             <span class="mission-badge-tag ${done ? "done" : canPlay ? "" : "locked"}">
-              ${done ? "Badge Earned" : canPlay ? `Mission ${idx + 1} Ready` : `Mission ${idx + 1} | Founding Pass`}
+              ${done ? `Rank ${rank || "A"} | Best ${best}` : c.freeMission ? "FREE Replayable Mission" : canPlay ? `Mission ${idx + 1} Ready` : `Mission ${idx + 1} | Founding Pass`}
             </span>
-            <h3 style="margin: 4px 0 0;">${c.missionTitle}</h3>
+            <h3 style="margin: 4px 0 0;">${pData.missionTitle}</h3>
           </div>
         </div>
-        <p class="small-note" style="margin:0; flex:1;">Hosted by <strong>${c.name}</strong> (${c.species}). ${c.superpowerDesc}</p>
+        <p class="small-note" style="margin:0; flex:1;">Hosted by <strong>${c.name}</strong> (${c.species}). ${pData.superpowerDesc}</p>
         <button class="btn ${canPlay ? "btn-primary" : "btn-ghost"} btn-block" data-launch-mission="${c.id}">
-          ${done ? "Replay Mission" : canPlay ? "Start Mission" : "Unlock with Founding Pass"}
+          ${done ? "Play New Randomized Run" : canPlay ? "Start Mission" : "Unlock with Founding Pass"}
         </button>
       </article>
     `;
@@ -175,9 +527,10 @@ function renderParentsPrompts() {
   const grid = document.getElementById("parent-prompts-grid");
   grid.innerHTML = CREW.map((c, idx) => `
     <article class="parent-card">
-      <span class="eyebrow dark">Mission ${idx + 1} | ${c.name}</span>
-      <h3>${c.missionTitle}</h3>
-      <p style="margin-bottom:0;">${c.dinnerPrompt}</p>
+      <span class="eyebrow dark">Crew #${idx + 1} | ${c.name} (${c.species})</span>
+      <h3>${c.superpowerTitle}</h3>
+      <p class="small-note" style="margin:0 0 8px;"><strong>Kids (6 to 11):</strong> ${c.portals.kids.dinnerPrompt}</p>
+      <p class="small-note" style="margin:0;"><strong>Teens (12 to 17):</strong> ${c.portals.teens.dinnerPrompt}</p>
     </article>
   `).join("");
 }
@@ -185,6 +538,11 @@ function renderParentsPrompts() {
 function launchMission(missionId) {
   const crew = CREW.find((c) => c.id === missionId);
   if (!crew) return;
+  if (state.portal === "adults") {
+    state.portal = "teens";
+    saveState();
+    renderPortalChrome();
+  }
   if (!crew.freeMission && !state.unlocked) {
     openUnlockModal();
     return;
@@ -195,27 +553,84 @@ function launchMission(missionId) {
   const stage = document.getElementById("mission-stage");
   selector.classList.add("hidden");
 
-  mountMission(
-    stage,
-    missionId,
-    (id, coins) => {
-      if (!state.completedMissions.includes(id)) {
-        state.completedMissions.push(id);
+  const portal = state.portal;
+  const scoreKey = `${portal}-${missionId}`;
+  const prevBest = state.bestScores[scoreKey] || 0;
+
+  activeStageCleanup = mountMission(stage, missionId, portal, {
+    bestScore: prevBest,
+    onComplete: (id, coins, score = 100, rank = "A") => {
+      const list = state.completed[portal] || [];
+      const firstClear = !list.includes(id);
+      if (firstClear) {
+        list.push(id);
+        state.completed[portal] = list;
         state.coins += coins;
-        saveState();
-        renderAll();
+      } else {
+        // Replay bonus coins!
+        state.coins += Math.round(coins * 0.25);
       }
+      const key = `${portal}-${id}`;
+      state.bestScores[key] = Math.max(state.bestScores[key] || 0, score);
+      state.bestRanks[key] = state.bestRanks[key] ? rankBetter(rank, state.bestRanks[key]) : rank;
+      saveState();
+      renderTopStats();
+      renderHomeCrewStrip();
+      renderMissionSelector();
+      renderLocker();
     },
-    () => {
+    onBack: () => {
+      cleanupStage();
       stage.classList.add("hidden");
       selector.classList.remove("hidden");
     }
-  );
+  });
+}
+
+function launchAdultLab(labId) {
+  const lab = ADULT_LABS.find((l) => l.id === labId);
+  if (!lab) return;
+  if (!lab.freeLab && !state.unlocked) {
+    openUnlockModal();
+    return;
+  }
+
+  if (state.portal !== "adults") {
+    state.portal = "adults";
+    saveState();
+    renderPortalChrome();
+  }
+
+  switchView("missions");
+  const selector = document.getElementById("mission-selector-grid");
+  const stage = document.getElementById("mission-stage");
+  selector.classList.add("hidden");
+
+  mountAdultLab(stage, labId, {
+    onComplete: (keyId, coins) => {
+      if (!state.completed.adults.includes(keyId)) {
+        state.completed.adults.push(keyId);
+        state.coins += coins;
+        saveState();
+        renderTopStats();
+        renderHomeCrewStrip();
+        renderMissionSelector();
+        renderLocker();
+      }
+    },
+    onBack: () => {
+      stage.classList.add("hidden");
+      selector.classList.remove("hidden");
+    }
+  });
 }
 
 function renderAll() {
+  renderPortalChrome();
   renderTopStats();
+  renderDailyChallenge();
   renderHomeCrewStrip();
+  renderLocker();
   renderCrewCards();
   renderMissionSelector();
   renderParentsPrompts();
@@ -223,8 +638,15 @@ function renderAll() {
 
 function bindEvents() {
   document.addEventListener("click", (e) => {
+    const portalBtn = e.target.closest("button[data-portal]");
+    if (portalBtn) {
+      setPortal(portalBtn.dataset.portal);
+      return;
+    }
+
     const navBtn = e.target.closest("[data-nav]");
     if (navBtn) {
+      cleanupStage();
       document.getElementById("mission-stage").classList.add("hidden");
       document.getElementById("mission-selector-grid").classList.remove("hidden");
       switchView(navBtn.dataset.nav);
@@ -234,7 +656,34 @@ function bindEvents() {
     const missionBtn = e.target.closest("[data-launch-mission]");
     if (missionBtn) {
       launchMission(missionBtn.dataset.launchMission);
+      return;
     }
+
+    const labBtn = e.target.closest("[data-launch-lab]");
+    if (labBtn) {
+      launchAdultLab(labBtn.dataset.launchLab);
+    }
+  });
+
+  document.getElementById("hero-play-free-btn").addEventListener("click", () => {
+    if (state.portal === "adults") {
+      launchAdultLab("leak-audit");
+    } else {
+      launchMission("montey");
+    }
+  });
+
+  document.getElementById("jump-after-hours-btn").addEventListener("click", () => {
+    setPortal("adults");
+    switchView("missions");
+  });
+
+  document.getElementById("coin-locker-jump").addEventListener("click", () => {
+    switchView("home");
+    setTimeout(() => {
+      const el = document.getElementById("locker-section");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
   });
 
   document.getElementById("pass-status-btn").addEventListener("click", openUnlockModal);
@@ -262,7 +711,7 @@ function bindEvents() {
       saveState();
       renderAll();
       fb.style.color = "#24553a";
-      fb.textContent = "Founding Family Pass unlocked. Welcome to the Clubhouse.";
+      fb.textContent = "Founding Family Pass unlocked! Welcome to all 3 Clubhouse portals.";
       setTimeout(closeUnlockModal, 800);
     } else {
       fb.style.color = "#b83227";
@@ -271,7 +720,8 @@ function bindEvents() {
   });
 
   document.getElementById("reset-progress-btn").addEventListener("click", () => {
-    state = { ...defaultState };
+    cleanupStage();
+    state = makeDefaultState();
     saveState();
     renderAll();
     switchView("home");
