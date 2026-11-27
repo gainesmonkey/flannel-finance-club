@@ -2,8 +2,8 @@ import { CREW } from "./characters.js";
 import { mountMission } from "./missions.js";
 import { initCertificateStudio } from "./gift-cert.js";
 
-// Update this single constant once Matt creates the live $29 Stripe Payment Link
-const STRIPE_CHECKOUT_URL = "https://flannelfinanceclub.com/#founding-checkout";
+// Live $29 Founding Family Pass checkout (hosted in GHL on join.flannelfinanceclub.com)
+const STRIPE_CHECKOUT_URL = "https://join.flannelfinanceclub.com/founding-family";
 const VALID_CODES = new Set(["FLANNEL2026", "MONTEY2026", "CHRISTMAS2026"]);
 const STORAGE_KEY = "flannel_finance_club_v1";
 
