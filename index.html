@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flannel Finance Club | Real Money Smarts for Kids and Families</title>
+  <meta name="description" content="Underneath the Suits, We're All Monkeys. We Just Prefer Flannel. Gamified money missions, real primate wildlife cards, and a printable Christmas gift certificate for ages 8 to 16." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell no-print">
+    <!-- Top Clubhouse Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand-lockup" data-nav="home" aria-label="Flannel Finance Club Home">
+          <img src="assets/characters/montey.jpg" alt="Montey in red buffalo flannel" class="brand-avatar" />
+          <div class="brand-text">
+            <span class="brand-name">Flannel Finance Club</span>
+            <span class="brand-sub">flannelfinanceclub.com</span>
+          </div>
+        </button>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <button class="nav-btn active" data-nav="home">Clubhouse</button>
+          <button class="nav-btn" data-nav="crew">Primate Crew</button>
+          <button class="nav-btn" data-nav="missions">6 Missions</button>
+          <button class="nav-btn" data-nav="certificate">Gift Certificate</button>
+          <button class="nav-btn" data-nav="parents">Parents</button>
+        </nav>
+
+        <div class="status-pills">
+          <div class="pill coin-pill" title="Banana Coins earned across missions">
+            <span class="pill-icon" aria-hidden="true">&#129689;</span>
+            <span id="coin-count">0</span>
+            <span class="pill-label">Coins</span>
+          </div>
+          <div class="pill badge-pill" title="Flannel Badges unlocked">
+            <span class="pill-icon" aria-hidden="true">&#127941;</span>
+            <span id="badge-count">0</span>/6
+          </div>
+          <button id="pass-status-btn" class="pill pass-pill">Founding Pass</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Views -->
+    <main class="main-content">
+      <!-- HOME / CLUBHOUSE VIEW -->
+      <section id="view-home" class="view active">
+        <div class="hero-card flannel-banner">
+          <div class="hero-copy">
+            <span class="eyebrow">Christmas 2026 Founding Family Edition</span>
+            <h1>Give your kids real money smarts this Christmas.</h1>
+            <p class="hero-tagline">Underneath the Suits, We're All Monkeys. We Just Prefer Flannel.</p>
+            <p class="hero-desc">
+              A zero-download, zero-lecture money clubhouse for ages 8 to 16. Kids team up with six 90s flannel-wearing primates to dodge subscription traps, master compound interest, run a first side hustle, and decode real paychecks.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="hero-buy-btn">Get Founding Family Pass ($29 One-Time)</button>
+              <button class="btn btn-secondary btn-lg" data-launch-mission="montey">Play Mission 1 Free</button>
+            </div>
+            <div class="hero-trust">
+              <span>One-time $29 family pass</span>
+              <span>Zero monthly subscriptions</span>
+              <span>Instant printable Christmas gift certificate</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="montey-spotlight">
+              <img src="assets/characters/montey.jpg" alt="Montey the White-Faced Capuchin in red buffalo plaid flannel" />
+              <div class="spotlight-caption">
+                <strong>Montey the Capuchin</strong>
+                <span>Clubhouse Host and Invisible Money Detective</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clubhouse Progress Strip -->
+        <section class="panel progress-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Your Family Clubhouse Progress</h2>
+              <p class="muted">Complete all six missions with the Flannel Primate Crew to earn all six Flannel Badges.</p>
+            </div>
+            <div class="progress-readout">
+              <strong id="home-progress-text">0 of 6 Badges Earned</strong>
+              <div class="progress-track">
+                <div id="home-progress-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <div id="home-crew-strip" class="mini-crew-grid"></div>
+        </section>
+
+        <!-- Why Parents Love It -->
+        <section class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-tag">Playable Missions</div>
+            <h3>6 Interactive Money Games</h3>
+            <p>Kids do not sit through dry slides. They cancel sneaky subscriptions, split a real $50 allowance, run a 4-day business, and steer a live Compound Interest Time Machine.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-tag">Real Wildlife Science</div>
+            <h3>Flippable Primate Field Cards</h3>
+            <p>Every crew member is a real primate species. Flip any character card to discover their real habitat, diet, and wild survival superpower alongside their money skill.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-tag">Under the Tree Ready</div>
+            <h3>Instant Christmas Gift Certificate</h3>
+            <p>Right after checkout, type your child's name and print a crisp full-color Montey in Flannel certificate to wrap and put under the tree on Christmas morning.</p>
+          </article>
+        </section>
+
+        <!-- Founding Offer Box -->
+        <section class="offer-box">
+          <div class="offer-left">
+            <span class="eyebrow dark">Christmas Founding Family Pass</span>
+            <h2>Everything for the whole family. One payment of $29.</h2>
+            <ul class="offer-list">
+              <li>All 6 playable interactive missions plus Banana Coins and Flannel Badges</li>
+              <li>All 6 flippable Real Primate Wildlife and Money Superpower cards</li>
+              <li>Instant customizable Printable Christmas Gift Certificate (PNG and PDF)</li>
+              <li>Parent Dinner-Table Conversation Prompts after every mission</li>
+              <li>All 2027 Mission Drops included free with zero recurring fees</li>
+            </ul>
+          </div>
+          <div class="offer-right">
+            <div class="price-tag">
+              <span class="price-amount">$29</span>
+              <span class="price-note">one-time per family</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="offer-buy-btn">Unlock Founding Family Pass</button>
+            <button class="btn btn-ghost btn-block" id="open-code-modal-btn">Already have a Founding Code?</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- PRIMATE CREW VIEW -->
+      <section id="view-crew" class="view">
+        <div class="section-header">
+          <span class="eyebrow dark">Tap Any Card to Flip</span>
+          <h1>Meet the Flannel Primate Crew</h1>
+          <p>Six real primate species in classic 90s flannel. Click any card to flip between their Money Superpower and their Real Wildlife Field Guide.</p>
+        </div>
+        <div id="crew-cards-grid" class="crew-grid"></div>
+      </section>
+
+      <!-- MISSIONS VIEW -->
+      <section id="view-missions" class="view">
+        <div class="section-header">
+          <span class="eyebrow dark">Interactive Money Missions</span>
+          <h1>Choose Your Mission</h1>
+          <p>Mission 1 with Montey is free to play right now. Unlock all six missions and the printable gift certificate with the $29 Founding Family Pass.</p>
+        </div>
+        <div id="mission-selector-grid" class="mission-selector-grid"></div>
+        <div id="mission-stage" class="mission-stage hidden"></div>
+      </section>
+
+      <!-- GIFT CERTIFICATE STUDIO VIEW -->
+      <section id="view-certificate" class="view">
+        <div class="section-header">
+          <span class="eyebrow dark">Under the Tree Gift Studio</span>
+          <h1>Printable Christmas Gift Certificate</h1>
+          <p>Customize your child's name, pick their favorite Flannel Crew member, and download or print a crisp landscape certificate to wrap for Christmas morning.</p>
+        </div>
+
+        <div class="cert-layout">
+          <form id="cert-form" class="panel cert-controls">
+            <h3>Customize Your Certificate</h3>
+            <label class="field">
+              <span>Child or Family Name</span>
+              <input type="text" id="cert-recipient" value="Alex" maxlength="36" placeholder="e.g. Emma or The Miller Kids" />
+            </label>
+            <label class="field">
+              <span>Gift From</span>
+              <input type="text" id="cert-from" value="Mom and Dad" maxlength="36" placeholder="e.g. Mom and Dad" />
+            </label>
+            <label class="field">
+              <span>Holiday Note</span>
+              <textarea id="cert-note" rows="3" maxlength="140">Welcome to the Flannel Finance Club. Grab your favorite flannel and get ready to master real money smarts with Montey and the crew.</textarea>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Featured Character</span>
+                <select id="cert-character">
+                  <option value="montey">Montey (Capuchin)</option>
+                  <option value="chico">Chico (Chimpanzee)</option>
+                  <option value="ollie">Ollie (Orangutan)</option>
+                  <option value="mina">Mina (Mandrill)</option>
+                  <option value="syd">Syd (Spider Monkey)</option>
+                  <option value="gabe">Gabe (Silverback Gorilla)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Flannel Border Theme</span>
+                <select id="cert-theme">
+                  <option value="buffalo">Classic Red Buffalo Plaid</option>
+                  <option value="pine">Pacific Pine Green Plaid</option>
+                  <option value="navy">Winter Cabin Navy Plaid</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Founding Access Code Printed on Certificate</span>
+              <input type="text" id="cert-code" value="FLANNEL2026" maxlength="20" />
+            </label>
+
+            <div class="cert-actions">
+              <button type="button" id="cert-download-btn" class="btn btn-primary btn-block">Download High-Res PNG</button>
+              <button type="button" id="cert-print-btn" class="btn btn-secondary btn-block">Print or Save as PDF</button>
+            </div>
+            <p class="muted small-note">Tip: Choose Landscape orientation and turn on Background Graphics in your print dialog for a framing-quality certificate.</p>
+          </form>
+
+          <div class="panel cert-preview-panel">
+            <div class="cert-canvas-wrap">
+              <canvas id="cert-canvas" width="1650" height="1275"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARENTS CORNER VIEW -->
+      <section id="view-parents" class="view">
+        <div class="section-header">
+          <span class="eyebrow dark">For Parents and Grandparents</span>
+          <h1>Dinner-Table Prompts and Family Guide</h1>
+          <p>Every mission takes 10 to 15 minutes and finishes with one simple question you can ask at the dinner table so the lesson sticks in real life.</p>
+        </div>
+
+        <div id="parent-prompts-grid" class="parent-grid"></div>
+
+        <div class="panel faq-panel">
+          <h2>Quick Questions from Parents</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>What ages is Flannel Finance Club built for?</h3>
+              <p>Ages 8 to 16. Younger kids love the primate wildlife cards, Banana Coins, and 3-Jar game. Tweens and teens love the Side Hustle Simulator, Compound Interest Time Machine, Credit Card Showdown, and Paycheck Decoder.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does it require downloading an app or creating kid logins?</h3>
+              <p>No. It runs directly in any phone, tablet, or laptop browser at flannelfinanceclub.com. Progress saves cleanly on your family device with zero ads, zero tracking, and zero upsells shown to kids.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is this really a one-time $29 payment?</h3>
+              <p>Yes. Montey literally fights sneaky recurring subscriptions in Mission 1, so we refuse to trap parents in one. Pay $29 once for your whole family, including all 2027 mission drops.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Flannel Finance Club</strong>
+          <p class="muted">A Gaines Capital LLC family education project. Built in the Pacific Northwest.</p>
+        </div>
+        <div class="footer-links">
+          <span>flannelfinanceclub.com</span>
+          <span>flannelmonkey.com</span>
+          <button class="link-btn" id="reset-progress-btn">Reset Demo Progress</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Founding Pass / Unlock Modal -->
+  <div id="unlock-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="close-modal-btn" aria-label="Close dialog">&times;</button>
+      <span class="eyebrow dark">Christmas Founding Family Pass</span>
+      <h2 id="unlock-modal-title">Unlock the Full Flannel Clubhouse</h2>
+      <p class="muted">Get lifetime family access to all 6 missions, all 6 Primate Crew wildlife cards, the printable Christmas Gift Certificate, and all 2027 mission drops for one payment of $29.</p>
+
+      <div class="modal-split">
+        <div class="modal-box highlight">
+          <h3>New Families</h3>
+          <p class="price-inline"><strong>$29</strong> one-time</p>
+          <p class="small-note">Instant access right after checkout plus printable Christmas gift certificate.</p>
+          <button id="modal-stripe-btn" class="btn btn-primary btn-block">Checkout with Stripe ($29)</button>
+        </div>
+
+        <div class="modal-box">
+          <h3>Have a Founding Code?</h3>
+          <p class="small-note">Enter the code from your Christmas gift certificate or receipt.</p>
+          <input type="text" id="founding-code-input" placeholder="Enter code (e.g. FLANNEL2026)" />
+          <button id="modal-redeem-btn" class="btn btn-secondary btn-block">Unlock Clubhouse</button>
+          <p id="code-feedback" class="code-feedback"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print-Only Certificate Target -->
+  <div id="print-certificate-sheet" class="print-only">
+    <img id="print-certificate-img" alt="Flannel Finance Club Christmas Gift Certificate" />
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
