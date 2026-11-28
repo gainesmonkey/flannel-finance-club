@@ -710,6 +710,7 @@ function bindEvents() {
       state.unlocked = true;
       saveState();
       renderAll();
+      window.dispatchEvent(new CustomEvent("ffc:unlock-change"));
       fb.style.color = "#24553a";
       fb.textContent = "Founding Family Pass unlocked! Welcome to all 3 Clubhouse portals.";
       setTimeout(closeUnlockModal, 800);
@@ -730,5 +731,6 @@ function bindEvents() {
 
 renderAll();
 bindEvents();
-initCertificateStudio();
+initCertificateStudio(() => Boolean(state.unlocked));
 checkUrlUnlock();
+window.dispatchEvent(new CustomEvent("ffc:unlock-change"));

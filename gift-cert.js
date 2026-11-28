@@ -23,7 +23,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   if (line.trim()) ctx.fillText(line.trim(), x, currentY);
 }
 
-export function initCertificateStudio() {
+export function initCertificateStudio(isUnlockedFn = () => false) {
   const canvas = document.getElementById("cert-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -34,6 +34,23 @@ export function initCertificateStudio() {
   const charEl = document.getElementById("cert-character");
   const themeEl = document.getElementById("cert-theme");
   const codeEl = document.getElementById("cert-code");
+  const codeFieldEl = document.getElementById("cert-code-field");
+  const downloadBtn = document.getElementById("cert-download-btn");
+  const printBtn = document.getElementById("cert-print-btn");
+  const buyBtn = document.getElementById("cert-buy-btn");
+  const lockNote = document.getElementById("cert-lock-note");
+  const printTip = document.getElementById("cert-print-tip");
+
+  function syncLockUi() {
+    const unlocked = Boolean(isUnlockedFn());
+    if (codeFieldEl) codeFieldEl.hidden = !unlocked;
+    if (downloadBtn) downloadBtn.hidden = !unlocked;
+    if (printBtn) printBtn.hidden = !unlocked;
+    if (buyBtn) buyBtn.hidden = unlocked;
+    if (lockNote) lockNote.hidden = unlocked;
+    if (printTip) printTip.hidden = !unlocked;
+    return unlocked;
+  }
 
   const imgCache = new Map();
 
@@ -167,24 +184,44 @@ export function initCertificateStudio() {
     ctx.font = "700 26px 'Fredoka', sans-serif";
     ctx.fillText("How to Enter the Clubhouse:", rx + 28, 868);
 
+    const unlocked = syncLockUi();
     ctx.fillStyle = "#4a3427";
     ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText("1. Visit flannelfinanceclub.com on any phone, iPad, or laptop", rx + 28, 916);
-    ctx.fillText("2. Click Founding Pass and enter your code: " + (codeEl.value.trim().toUpperCase() || "FLANNEL2026"), rx + 28, 962);
+    const displayCode = unlocked
+      ? (codeEl.value.trim().toUpperCase() || "YOUR RECEIPT CODE")
+      : "SENT IN YOUR RECEIPT EMAIL";
+    ctx.fillText("2. Click Founding Pass and enter your code: " + displayCode, rx + 28, 962);
 
     // Footer Seal
     ctx.fillStyle = "#6c5343";
     ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("Lifetime Family Pass | All 6 Missions + Real Primate Wildlife Cards + 2027 Mission Drops Included", w / 2, h - 115);
+
+    // Subtle Preview-Only watermark before purchase
+    if (!unlocked) {
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-0.26);
+      ctx.fillStyle = "rgba(184, 50, 39, 0.14)";
+      ctx.font = "800 118px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PREVIEW ONLY", 0, 36);
+      ctx.restore();
+    }
   }
 
   [recipientEl, fromEl, noteEl, charEl, themeEl, codeEl].forEach((el) => {
+    if (!el) return;
     el.addEventListener("input", renderCert);
     el.addEventListener("change", renderCert);
   });
 
-  document.getElementById("cert-download-btn").addEventListener("click", () => {
+  window.addEventListener("ffc:unlock-change", renderCert);
+
+  downloadBtn.addEventListener("click", () => {
+    if (!isUnlockedFn()) return;
     const link = document.createElement("a");
     const safeName = (recipientEl.value.trim() || "Family").replace(/[^a-z0-9]/gi, "_");
     link.download = `Flannel_Finance_Christmas_Gift_${safeName}.png`;
@@ -192,7 +229,8 @@ export function initCertificateStudio() {
     link.click();
   });
 
-  document.getElementById("cert-print-btn").addEventListener("click", () => {
+  printBtn.addEventListener("click", () => {
+    if (!isUnlockedFn()) return;
     const printImg = document.getElementById("print-certificate-img");
     printImg.src = canvas.toDataURL("image/png");
     setTimeout(() => window.print(), 120);

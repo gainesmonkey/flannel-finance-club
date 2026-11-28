@@ -392,16 +392,18 @@
                 </select>
               </label>
             </div>
-            <label class="field">
+            <label class="field" id="cert-code-field" hidden>
               <span>Founding Access Code Printed on Certificate</span>
-              <input type="text" id="cert-code" value="FLANNEL2026" maxlength="20" />
+              <input type="text" id="cert-code" value="" placeholder="Enter code from your receipt email" maxlength="20" />
             </label>
 
             <div class="cert-actions">
-              <button type="button" id="cert-download-btn" class="btn btn-primary btn-block">Download High-Res PNG</button>
-              <button type="button" id="cert-print-btn" class="btn btn-secondary btn-block">Print or Save as PDF</button>
+              <button type="button" id="cert-download-btn" class="btn btn-primary btn-block" hidden>Download High-Res PNG</button>
+              <button type="button" id="cert-print-btn" class="btn btn-secondary btn-block" hidden>Print or Save as PDF</button>
+              <a id="cert-buy-btn" href="https://join.flannelfinanceclub.com/founding-family" class="btn btn-primary btn-block" style="text-align:center;text-decoration:none;">Buy $29 Founding Pass to Unlock Print &amp; PNG</a>
             </div>
-            <p class="muted small-note">Tip: Choose Landscape orientation and turn on Background Graphics in your print dialog for a framing-quality certificate.</p>
+            <p class="muted small-note" id="cert-lock-note">Preview only. Complete your $29 Founding Family Pass checkout to unlock high-res PNG download, print-ready PDF, and your family access code.</p>
+            <p class="muted small-note" id="cert-print-tip" hidden>Tip: Choose Landscape orientation and turn on Background Graphics in your print dialog for a framing-quality certificate.</p>
           </form>
 
           <div class="panel cert-preview-panel">
