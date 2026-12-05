@@ -197,7 +197,12 @@ export function initCertificateStudio(isUnlockedFn = () => false) {
     ctx.fillStyle = "#6c5343";
     ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("Lifetime Family Pass | All 12 Kids & Teens Missions + 4 Parent Labs + Real Primate Wildlife Cards + 2027 Drops Included", w / 2, h - 115);
+    ctx.fillText("Lifetime Family Pass | All 12 Kids & Teens Missions + 4 Parent Labs + Real Primate Wildlife Cards + 2027 Drops Included", w / 2, h - 148);
+
+    // Subtle organic gifting footer line
+    ctx.fillStyle = "#8a6f5e";
+    ctx.font = "600 17px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("Gift a Founding Family Pass at flannelfinanceclub.com", w / 2, h - 118);
 
     // Subtle Preview-Only watermark before purchase
     if (!unlocked) {

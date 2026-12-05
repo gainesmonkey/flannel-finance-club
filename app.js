@@ -774,9 +774,9 @@ function bindEvents() {
 
 const DINNER_TABLE_PROMPTS = [
   {
-    tier: "Ages 6–9: Curious Coin Explorers",
+    tier: "Ages 6 to 9: Curious Coin Explorers",
     prompts: [
-      "If you found $10 on the sidewalk, how much would you Spend, Save, and Give — and why?",
+      "If you found $10 on the sidewalk, how much would you Spend, Save, and Give, and why?",
       "What is something we bought this week that was a Need, and something that was a Want?",
       "Why do you think the same box of cereal costs more at one store than another?",
       "If you could open a mini-business in our driveway this weekend, what would you sell?",
@@ -786,7 +786,7 @@ const DINNER_TABLE_PROMPTS = [
     ]
   },
   {
-    tier: "Ages 10–13: Smart Spenders & Builders",
+    tier: "Ages 10 to 13: Smart Spenders & Builders",
     prompts: [
       "What's the sneakiest ad or in-game purchase you saw this week, and how did it try to hook you?",
       "If you got $100 for your birthday, what's one purchase you'd still love a year from now?",
@@ -798,7 +798,7 @@ const DINNER_TABLE_PROMPTS = [
     ]
   },
   {
-    tier: "Ages 14–17: Future-Ready Teens",
+    tier: "Ages 14 to 17: Future-Ready Teens",
     prompts: [
       "If you invested $100 a month starting at 16 instead of 26, why does that 10-year head start matter so much?",
       "Would you rather buy a $6,000 reliable used car in cash or finance a $20,000 car for 72 months? Let's run the math.",
@@ -813,6 +813,8 @@ const DINNER_TABLE_PROMPTS = [
 function initAdultsLeadCapture() {
   const form = document.getElementById("adults-lead-form");
   const emailInput = document.getElementById("parent-lead-email");
+  const ageConfirmInput = document.getElementById("adults-lead-age-confirm");
+  const feedbackEl = document.getElementById("adults-lead-feedback");
   const revealed = document.getElementById("adults-prompts-revealed");
   const preview = document.getElementById("adults-prompts-preview");
   const printSheet = document.getElementById("print-prompts-sheet");
@@ -850,11 +852,11 @@ function initAdultsLeadCapture() {
   preview.innerHTML = tieredHtml;
   printSheet.innerHTML = `
     <div class="print-prompts-header">
-      <h1>Flannel Finance Club&trade; &mdash; 20 Dinner-Table Money Prompts (Ages 6&ndash;17)</h1>
+      <h1>Flannel Finance Club&trade;: 20 Dinner-Table Money Prompts (Ages 6 to 17)</h1>
       <span>flannelfinanceclub.com &bull; Parents Lounge Free Printable</span>
     </div>
     <div class="print-prompts-cols">${printColsHtml}</div>
-    <div class="print-prompts-footer">Underneath the Suits, We're All Monkeys. We Just Prefer Flannel. &copy; 2026 Gaines Capital LLC &mdash; 100% COPPA-Safe Family Edition.</div>
+    <div class="print-prompts-footer">Underneath the Suits, We're All Monkeys. We Just Prefer Flannel. &copy; 2026 Gaines Capital LLC. 100% COPPA-Safe Family Edition.</div>
   `;
 
   function openPromptsPrintView() {
@@ -870,14 +872,32 @@ function initAdultsLeadCapture() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = (emailInput?.value || "").trim();
+    const adultChecked = Boolean(ageConfirmInput?.checked);
+    if (!adultChecked) {
+      if (feedbackEl) {
+        feedbackEl.textContent = "Please confirm you are a parent or legal guardian (18+) to continue.";
+      }
+      if (ageConfirmInput) ageConfirmInput.focus();
+      return;
+    }
+    if (email && emailInput && !emailInput.checkValidity()) {
+      if (feedbackEl) {
+        feedbackEl.textContent = "Please enter a valid parent email address, or leave the email field blank.";
+      }
+      emailInput.focus();
+      return;
+    }
+    if (feedbackEl) feedbackEl.textContent = "";
+
     const webhookUrl = window.FFC_GHL_WEBHOOK_URL;
-    if (webhookUrl) {
+    if (webhookUrl && email && adultChecked) {
       fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           event: "ffc_parent_lead",
           email,
+          adultConfirmed: true,
           tag: "ffc-parent-lead",
           ref: getStoredRef() || ""
         })

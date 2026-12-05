@@ -1,7 +1,9 @@
-const CACHE_NAME = "ffc-static-v1.2";
+const CACHE_NAME = "ffc-static-v1.3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./privacy.html",
+  "./terms.html",
   "./styles.css",
   "./app.js",
   "./characters.js",

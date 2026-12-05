@@ -354,24 +354,32 @@
           <div class="adults-lead-head">
             <div>
               <span class="eyebrow dark">After Hours Parent Freebie</span>
-              <h3 id="adults-lead-title">Free Printable: 20 Dinner-Table Money Prompts (Ages 6&ndash;17)</h3>
-              <p class="muted">Zero-lecture conversation starters tiered for ages 6&ndash;9, 10&ndash;13, and 14&ndash;17. Print once and keep on the fridge for stress-free family money talks.</p>
+              <h3 id="adults-lead-title">Free Printable: 20 Dinner-Table Money Prompts (Ages 6 to 17)</h3>
+              <p class="muted">Zero-lecture conversation starters tiered for ages 6 to 9, 10 to 13, and 14 to 17. Print once and keep on the fridge for stress-free family money talks.</p>
             </div>
           </div>
 
-          <form id="adults-lead-form" class="adults-lead-form" novalidate>
+          <form id="adults-lead-form" class="adults-lead-form">
             <label class="field adults-lead-field">
-              <span>Parent Email (Optional) &mdash; <em>Parents only &mdash; 100% COPPA-safe, zero kid data collected</em></span>
+              <span>Parent Email (Optional): <em>Parents 18+ only. 100% COPPA-safe, zero kid data collected.</em></span>
               <div class="adults-lead-input-row">
                 <input type="email" id="parent-lead-email" placeholder="mom.or.dad@example.com (optional)" autocomplete="email" />
                 <button type="submit" class="btn btn-primary" id="unlock-prompts-btn">Unlock Printable Prompts</button>
               </div>
             </label>
+            <label class="adults-age-confirm" for="adults-lead-age-confirm">
+              <input type="checkbox" id="adults-lead-age-confirm" required />
+              <span>I confirm I am a parent or legal guardian (18+)</span>
+            </label>
+            <p id="adults-lead-feedback" class="adults-lead-feedback" role="alert"></p>
           </form>
+          <p class="small-note adults-legal-links">
+            Adults 18+ only. Optional email is handled per our <a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms of Service</a>.
+          </p>
 
           <div id="adults-prompts-revealed" class="adults-prompts-revealed hidden">
             <div class="adults-prompts-toolbar">
-              <strong>Unlocked! 20 Dinner-Table Money Prompts (Ages 6&ndash;17)</strong>
+              <strong>Unlocked! 20 Dinner-Table Money Prompts (Ages 6 to 17)</strong>
               <button type="button" class="btn btn-secondary" id="reprint-prompts-btn">Print / Save as PDF</button>
             </div>
             <div id="adults-prompts-preview" class="adults-prompts-grid"></div>
@@ -393,6 +401,7 @@
             <label class="field">
               <span>Child or Family Name</span>
               <input type="text" id="cert-recipient" value="Alex" maxlength="36" placeholder="e.g. Emma or The Miller Kids" />
+              <small class="small-note">Processed locally in your browser; never uploaded.</small>
             </label>
             <label class="field">
               <span>Gift From</span>
@@ -490,11 +499,13 @@
         <div>
           <strong>Flannel Finance Club&trade;</strong>
           <p class="muted">&copy; 2026 Gaines Capital LLC. Flannel Finance Club&trade; is a trademark of Gaines Capital LLC. All rights reserved.</p>
-          <p class="footer-coppa"><strong>COPPA-Safe &amp; Family Private:</strong> Zero child PII collected. No accounts, no ads, no tracking &mdash; all progress stays 100% on your device.</p>
+          <p class="footer-coppa"><strong>COPPA-Safe &amp; Family Private:</strong> Zero child PII collected. No accounts, no ads, no tracking. All progress stays 100% on your device. Optional parent email in After Hours is strictly for adults 18+.</p>
         </div>
         <div class="footer-links">
           <span>flannelfinanceclub.com</span>
           <span>flannelmonkey.com</span>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
           <button class="link-btn" id="reset-progress-btn">Reset Demo Progress</button>
         </div>
       </div>
