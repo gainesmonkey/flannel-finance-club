@@ -8,7 +8,7 @@ import { initCertificateStudio } from "./gift-cert.js";
 const STRIPE_CHECKOUT_URL = "https://join.flannelfinanceclub.com/founding-family";
 const REF_STORAGE_KEY = "ffc_ref";
 // Optional GHL webhook URL for parent-only lead capture (default null, ready to drop in anytime)
-window.FFC_GHL_WEBHOOK_URL = window.FFC_GHL_WEBHOOK_URL ?? null;
+window.FFC_GHL_WEBHOOK_URL = window.FFC_GHL_WEBHOOK_URL ?? "https://services.leadconnectorhq.com/hooks/7U7d7pzAlhgPutDgbmiU/webhook-trigger/LQAuVnt6cvtUVvRVjtIL";
 const VALID_CODES = new Set(["FLANNEL2026", "MONTEY2026", "CHRISTMAS2026"]);
 const STORAGE_KEY = "flannel_finance_club_v2";
 const LEGACY_STORAGE_KEY = "flannel_finance_club_v1";
