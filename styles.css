@@ -1765,3 +1765,60 @@ body[data-portal="adults"] .flannel-banner {
     justify-content: flex-start;
   }
 }
+
+/* SLG-Style Member View (Founding Family Clubhouse Header) */
+body.member-unlocked .offer-box,
+body.member-unlocked .feature-grid,
+body.member-unlocked #hero-buy-btn,
+body.member-unlocked .hero-trust,
+body.member-unlocked .hero-desc {
+  display: none !important;
+}
+
+body.member-unlocked #hero-card {
+  padding: 20px 26px;
+  gap: 18px;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+}
+
+body.member-unlocked #hero-card h1 {
+  font-size: 1.55rem;
+  margin-bottom: 4px;
+}
+
+body.member-unlocked #hero-card .hero-tagline {
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+body.member-unlocked #hero-card .hero-portal-pills {
+  margin-bottom: 12px;
+}
+
+body.member-unlocked #hero-card .montey-spotlight {
+  max-width: 150px;
+  padding: 8px;
+}
+
+body.member-unlocked #hero-card .montey-spotlight img {
+  max-height: 110px;
+  object-fit: cover;
+}
+
+body.member-unlocked #hero-card .spotlight-caption {
+  font-size: 0.74rem;
+}
+
+/* COPPA-Safe Trust Badge in Footer */
+.footer-coppa {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(30, 58, 47, 0.08);
+  border: 1px solid rgba(30, 58, 47, 0.22);
+  color: #1e3a2f;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  max-width: 680px;
+}

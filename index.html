@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#B83227" />
+  <meta name="theme-color" content="#1E3A2F" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="robots" content="index, follow" />
   <title>Flannel Finance Club | Family Money Games for Kids, Teens &amp; Parents</title>
   <meta name="description" content="Three family money portals in one $29 one-time clubhouse: Kids (6 to 11), Teens (12 to 17), and After Hours Parents Labs. Try Mission 1 and the Parent Leak Audit free." />
@@ -457,8 +459,9 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <div>
-          <strong>Flannel Finance Club</strong>
-          <p class="muted">A Gaines Capital LLC family education project. Built in the Pacific Northwest.</p>
+          <strong>Flannel Finance Club&trade;</strong>
+          <p class="muted">&copy; 2026 Gaines Capital LLC. Flannel Finance Club&trade; is a trademark of Gaines Capital LLC. All rights reserved.</p>
+          <p class="footer-coppa"><strong>COPPA-Safe &amp; Family Private:</strong> Zero child PII collected. No accounts, no ads, no tracking &mdash; all progress stays 100% on your device.</p>
         </div>
         <div class="footer-links">
           <span>flannelfinanceclub.com</span>
@@ -502,5 +505,12 @@
   </div>
 
   <script type="module" src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

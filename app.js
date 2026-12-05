@@ -6,6 +6,7 @@ import { initCertificateStudio } from "./gift-cert.js";
 
 // Live $29 Founding Family Pass checkout (hosted in GHL on join.flannelfinanceclub.com)
 const STRIPE_CHECKOUT_URL = "https://join.flannelfinanceclub.com/founding-family";
+const REF_STORAGE_KEY = "ffc_ref";
 const VALID_CODES = new Set(["FLANNEL2026", "MONTEY2026", "CHRISTMAS2026"]);
 const STORAGE_KEY = "flannel_finance_club_v2";
 const LEGACY_STORAGE_KEY = "flannel_finance_club_v1";
@@ -144,6 +145,42 @@ function rankBetter(a, b) {
   return (order[a] || 0) >= (order[b] || 0) ? a : b;
 }
 
+function captureCreatorRef() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get("ref") || "").trim();
+    if (ref) {
+      localStorage.setItem(REF_STORAGE_KEY, ref);
+    }
+  } catch {}
+}
+
+function getStoredRef() {
+  try {
+    return (localStorage.getItem(REF_STORAGE_KEY) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+function getCheckoutUrl(baseUrl = STRIPE_CHECKOUT_URL) {
+  const ref = getStoredRef();
+  if (!ref) return baseUrl;
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  return `${baseUrl}${sep}ref=${encodeURIComponent(ref)}`;
+}
+
+function syncOutboundCheckoutLinks() {
+  const ref = getStoredRef();
+  if (!ref) return;
+  document.querySelectorAll('a[href*="join.flannelfinanceclub.com/founding-family"]').forEach((a) => {
+    const rawHref = a.getAttribute("href") || "";
+    if (!rawHref.includes("ref=")) {
+      a.setAttribute("href", getCheckoutUrl(rawHref));
+    }
+  });
+}
+
 // Auto-unlock when returning from Stripe checkout (?access=founding2026)
 function checkUrlUnlock() {
   const params = new URLSearchParams(window.location.search);
@@ -234,6 +271,8 @@ function renderTopStats() {
 
   const equipped = LOCKER_ITEMS.find((i) => i.id === state.equippedLocker) || LOCKER_ITEMS[0];
   document.getElementById("equipped-title-pill").textContent = `${equipped.name} | ${equipped.badge}`;
+
+  document.body.classList.toggle("member-unlocked", Boolean(state.unlocked));
 
   const passBtn = document.getElementById("pass-status-btn");
   if (state.unlocked) {
@@ -694,7 +733,7 @@ function bindEvents() {
 
   document.getElementById("modal-stripe-btn").addEventListener("click", () => {
     if (STRIPE_CHECKOUT_URL && !STRIPE_CHECKOUT_URL.includes("#founding-checkout")) {
-      window.location.href = STRIPE_CHECKOUT_URL;
+      window.location.href = getCheckoutUrl(STRIPE_CHECKOUT_URL);
     } else {
       const fb = document.getElementById("code-feedback");
       fb.style.color = "#24553a";
@@ -729,6 +768,8 @@ function bindEvents() {
   });
 }
 
+captureCreatorRef();
+syncOutboundCheckoutLinks();
 renderAll();
 bindEvents();
 initCertificateStudio(() => Boolean(state.unlocked));
