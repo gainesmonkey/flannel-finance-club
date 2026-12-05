@@ -348,6 +348,35 @@
         </div>
         <div id="mission-selector-grid" class="mission-selector-grid"></div>
         <div id="mission-stage" class="mission-stage hidden"></div>
+
+        <!-- Strictly Adults/Parents Lounge ONLY: COPPA-Safe Parent Lead Capture -->
+        <section id="adults-lead-card" class="panel adults-lead-card hidden" aria-labelledby="adults-lead-title">
+          <div class="adults-lead-head">
+            <div>
+              <span class="eyebrow dark">After Hours Parent Freebie</span>
+              <h3 id="adults-lead-title">Free Printable: 20 Dinner-Table Money Prompts (Ages 6&ndash;17)</h3>
+              <p class="muted">Zero-lecture conversation starters tiered for ages 6&ndash;9, 10&ndash;13, and 14&ndash;17. Print once and keep on the fridge for stress-free family money talks.</p>
+            </div>
+          </div>
+
+          <form id="adults-lead-form" class="adults-lead-form" novalidate>
+            <label class="field adults-lead-field">
+              <span>Parent Email (Optional) &mdash; <em>Parents only &mdash; 100% COPPA-safe, zero kid data collected</em></span>
+              <div class="adults-lead-input-row">
+                <input type="email" id="parent-lead-email" placeholder="mom.or.dad@example.com (optional)" autocomplete="email" />
+                <button type="submit" class="btn btn-primary" id="unlock-prompts-btn">Unlock Printable Prompts</button>
+              </div>
+            </label>
+          </form>
+
+          <div id="adults-prompts-revealed" class="adults-prompts-revealed hidden">
+            <div class="adults-prompts-toolbar">
+              <strong>Unlocked! 20 Dinner-Table Money Prompts (Ages 6&ndash;17)</strong>
+              <button type="button" class="btn btn-secondary" id="reprint-prompts-btn">Print / Save as PDF</button>
+            </div>
+            <div id="adults-prompts-preview" class="adults-prompts-grid"></div>
+          </div>
+        </section>
       </section>
 
       <!-- GIFT CERTIFICATE STUDIO VIEW -->
@@ -503,6 +532,9 @@
   <div id="print-certificate-sheet" class="print-only">
     <img id="print-certificate-img" alt="Flannel Finance Club Christmas Gift Certificate" />
   </div>
+
+  <!-- Print-Only 20 Dinner-Table Money Prompts Target -->
+  <div id="print-prompts-sheet" class="print-only"></div>
 
   <script type="module" src="app.js"></script>
   <script>

@@ -7,6 +7,8 @@ import { initCertificateStudio } from "./gift-cert.js";
 // Live $29 Founding Family Pass checkout (hosted in GHL on join.flannelfinanceclub.com)
 const STRIPE_CHECKOUT_URL = "https://join.flannelfinanceclub.com/founding-family";
 const REF_STORAGE_KEY = "ffc_ref";
+// Optional GHL webhook URL for parent-only lead capture (default null, ready to drop in anytime)
+window.FFC_GHL_WEBHOOK_URL = window.FFC_GHL_WEBHOOK_URL ?? null;
 const VALID_CODES = new Set(["FLANNEL2026", "MONTEY2026", "CHRISTMAS2026"]);
 const STORAGE_KEY = "flannel_finance_club_v2";
 const LEGACY_STORAGE_KEY = "flannel_finance_club_v1";
@@ -256,6 +258,8 @@ function renderPortalChrome() {
   const isAdults = portal === "adults";
   document.getElementById("adults-bedtime-banner").classList.toggle("hidden", !isAdults);
   document.getElementById("missions-adults-banner").classList.toggle("hidden", !isAdults);
+  const adultsLeadCard = document.getElementById("adults-lead-card");
+  if (adultsLeadCard) adultsLeadCard.classList.toggle("hidden", !isAdults);
 }
 
 function renderTopStats() {
@@ -768,10 +772,131 @@ function bindEvents() {
   });
 }
 
+const DINNER_TABLE_PROMPTS = [
+  {
+    tier: "Ages 6–9: Curious Coin Explorers",
+    prompts: [
+      "If you found $10 on the sidewalk, how much would you Spend, Save, and Give — and why?",
+      "What is something we bought this week that was a Need, and something that was a Want?",
+      "Why do you think the same box of cereal costs more at one store than another?",
+      "If you could open a mini-business in our driveway this weekend, what would you sell?",
+      "Would you rather have 1 marshmallow right now or 3 marshmallows after dinner? How is that like saving?",
+      "When we tap a card at the store, where does that money actually come from?",
+      "What is one big thing you'd love to save up for over the next two months?"
+    ]
+  },
+  {
+    tier: "Ages 10–13: Smart Spenders & Builders",
+    prompts: [
+      "What's the sneakiest ad or in-game purchase you saw this week, and how did it try to hook you?",
+      "If you got $100 for your birthday, what's one purchase you'd still love a year from now?",
+      "Why do free apps and games ask for a monthly subscription after a 7-day trial?",
+      "How many hours of chores or yard work would it take to buy your favorite pair of shoes?",
+      "If two friends split the cost of a $40 pizza and game night, what's the fairest way to budget it?",
+      "What's the difference between looking rich with brand-name stuff and actually having money saved?",
+      "If you had to plan our family's $60 Friday night dinner, how would you stretch every dollar?"
+    ]
+  },
+  {
+    tier: "Ages 14–17: Future-Ready Teens",
+    prompts: [
+      "If you invested $100 a month starting at 16 instead of 26, why does that 10-year head start matter so much?",
+      "Would you rather buy a $6,000 reliable used car in cash or finance a $20,000 car for 72 months? Let's run the math.",
+      "What's one skill you have right now that someone in our neighborhood would gladly pay $25/hour for?",
+      "When you get your first paycheck, why is your take-home pay smaller than your hourly rate times hours worked?",
+      "How does a 24% APR credit card turn a $500 impulse buy into a much bigger bill if you only pay the minimum?",
+      "What's one financial habit you want to lock in before you move out on your own?"
+    ]
+  }
+];
+
+function initAdultsLeadCapture() {
+  const form = document.getElementById("adults-lead-form");
+  const emailInput = document.getElementById("parent-lead-email");
+  const revealed = document.getElementById("adults-prompts-revealed");
+  const preview = document.getElementById("adults-prompts-preview");
+  const printSheet = document.getElementById("print-prompts-sheet");
+  const reprintBtn = document.getElementById("reprint-prompts-btn");
+  if (!form || !revealed || !preview || !printSheet) return;
+
+  let promptCounter = 1;
+  const tieredHtml = DINNER_TABLE_PROMPTS.map((group) => {
+    const startNum = promptCounter;
+    promptCounter += group.prompts.length;
+    return `
+      <div class="prompts-tier-box">
+        <h4>${group.tier}</h4>
+        <ol start="${startNum}">
+          ${group.prompts.map((q) => `<li>${q}</li>`).join("")}
+        </ol>
+      </div>
+    `;
+  }).join("");
+
+  let printCounter = 1;
+  const printColsHtml = DINNER_TABLE_PROMPTS.map((group) => {
+    const startNum = printCounter;
+    printCounter += group.prompts.length;
+    return `
+      <div class="print-prompts-col">
+        <h2>${group.tier}</h2>
+        <ol start="${startNum}">
+          ${group.prompts.map((q) => `<li>${q}</li>`).join("")}
+        </ol>
+      </div>
+    `;
+  }).join("");
+
+  preview.innerHTML = tieredHtml;
+  printSheet.innerHTML = `
+    <div class="print-prompts-header">
+      <h1>Flannel Finance Club&trade; &mdash; 20 Dinner-Table Money Prompts (Ages 6&ndash;17)</h1>
+      <span>flannelfinanceclub.com &bull; Parents Lounge Free Printable</span>
+    </div>
+    <div class="print-prompts-cols">${printColsHtml}</div>
+    <div class="print-prompts-footer">Underneath the Suits, We're All Monkeys. We Just Prefer Flannel. &copy; 2026 Gaines Capital LLC &mdash; 100% COPPA-Safe Family Edition.</div>
+  `;
+
+  function openPromptsPrintView() {
+    document.body.classList.add("printing-prompts");
+    const cleanup = () => document.body.classList.remove("printing-prompts");
+    window.addEventListener("afterprint", cleanup, { once: true });
+    setTimeout(() => {
+      window.print();
+      setTimeout(cleanup, 1500);
+    }, 60);
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = (emailInput?.value || "").trim();
+    const webhookUrl = window.FFC_GHL_WEBHOOK_URL;
+    if (webhookUrl) {
+      fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "ffc_parent_lead",
+          email,
+          tag: "ffc-parent-lead",
+          ref: getStoredRef() || ""
+        })
+      }).catch(() => {});
+    }
+    revealed.classList.remove("hidden");
+    openPromptsPrintView();
+  });
+
+  if (reprintBtn) {
+    reprintBtn.addEventListener("click", openPromptsPrintView);
+  }
+}
+
 captureCreatorRef();
 syncOutboundCheckoutLinks();
 renderAll();
 bindEvents();
+initAdultsLeadCapture();
 initCertificateStudio(() => Boolean(state.unlocked));
 checkUrlUnlock();
 window.dispatchEvent(new CustomEvent("ffc:unlock-change"));
