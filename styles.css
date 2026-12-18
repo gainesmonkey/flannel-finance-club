@@ -414,6 +414,17 @@ body[data-portal="adults"] .flannel-banner {
   background: var(--cream-deep);
 }
 
+.btn-hero-outline {
+  background: rgba(255, 250, 242, 0.12);
+  color: #fffaf2;
+  border: 1.5px solid rgba(255, 250, 242, 0.55);
+}
+
+.btn-hero-outline:hover:not(:disabled) {
+  background: rgba(255, 250, 242, 0.22);
+  border-color: #fffaf2;
+}
+
 /* Hero */
 .hero-card {
   border-radius: var(--radius-lg);
@@ -443,30 +454,6 @@ body[data-portal="adults"] .flannel-banner {
   color: rgba(255, 250, 242, 0.92);
   margin: 0 0 18px;
   font-size: 0.98rem;
-}
-
-.hero-portal-pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.hero-portal-btn {
-  border: 1.5px solid rgba(255, 250, 242, 0.35);
-  background: rgba(255, 250, 242, 0.12);
-  color: #fffaf2;
-  font-weight: 700;
-  font-size: 0.84rem;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.hero-portal-btn.active {
-  background: #fffaf2;
-  color: var(--cedar);
-  border-color: #fffaf2;
 }
 
 .hero-actions {
@@ -803,6 +790,214 @@ body[data-portal="adults"] .flannel-banner {
   gap: 26px;
   align-items: center;
   box-shadow: var(--shadow);
+}
+
+/* Always-Visible 3-Portal Showcase Band */
+.portals-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.portal-showcase-card {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portal-showcase-card h3 {
+  margin: 0;
+  font-size: 1.24rem;
+  color: var(--cedar);
+}
+
+.portal-showcase-card.after-hours-card {
+  background: linear-gradient(180deg, #1b2838 0%, #243347 100%);
+  border-color: var(--gold);
+  color: #fffaf2;
+}
+
+.portal-showcase-card.after-hours-card h3 {
+  color: #ffd78a;
+}
+
+.portal-showcase-card.after-hours-card .small-note {
+  color: rgba(255, 250, 242, 0.86);
+}
+
+.showcase-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.showcase-free-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pine-light);
+  color: var(--pine);
+}
+
+.after-hours-tag {
+  background: rgba(229, 169, 59, 0.2);
+  color: #ffd78a;
+}
+
+.showcase-bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--cedar-mid);
+  display: grid;
+  gap: 6px;
+  flex: 1;
+}
+
+.showcase-lab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.showcase-lab-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 250, 242, 0.22);
+  background: rgba(255, 250, 242, 0.08);
+  color: #fffaf2;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.showcase-lab-btn:hover {
+  background: rgba(255, 250, 242, 0.18);
+  border-color: var(--gold);
+}
+
+.lab-chip {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.16);
+  color: #ffd78a;
+}
+
+.lab-chip.free {
+  background: var(--gold);
+  color: var(--cedar);
+}
+
+.showcase-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.portal-showcase-card.after-hours-card .btn-secondary {
+  background: var(--gold);
+  color: var(--cedar);
+}
+
+.portal-showcase-card.after-hours-card .btn-secondary:hover:not(:disabled) {
+  background: #f0b84b;
+}
+
+/* Free vs. $29 Founding Family Pass Side-by-Side Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.compare-col {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.compare-col.featured {
+  background: #fffaf7;
+  border: 2px solid var(--flannel-red);
+}
+
+.compare-col-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.compare-badge.free {
+  background: var(--pine-light);
+  color: var(--pine);
+}
+
+.compare-badge.pass {
+  background: var(--flannel-red);
+  color: #fff;
+}
+
+.compare-price {
+  text-align: right;
+}
+
+.compare-price strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.7rem;
+  color: var(--cedar);
+  margin-right: 6px;
+}
+
+.compare-price span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cedar-soft);
+}
+
+.compare-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--cedar-mid);
 }
 
 .offer-list {
@@ -1851,6 +2046,8 @@ body[data-portal="adults"] .flannel-banner {
     grid-template-columns: repeat(3, 1fr);
   }
   .feature-grid,
+  .portals-showcase-grid,
+  .compare-grid,
   .meter-bar-grid,
   .meter-bar-grid.meter-4,
   .arcade-hud,
@@ -1886,6 +2083,7 @@ body[data-portal="adults"] .flannel-banner {
 }
 
 /* SLG-Style Member View (Founding Family Clubhouse Header) */
+body.member-unlocked .compare-panel,
 body.member-unlocked .offer-box,
 body.member-unlocked .feature-grid,
 body.member-unlocked #hero-buy-btn,
@@ -1909,10 +2107,6 @@ body.member-unlocked #hero-card h1 {
 body.member-unlocked #hero-card .hero-tagline {
   margin-bottom: 10px;
   font-size: 0.92rem;
-}
-
-body.member-unlocked #hero-card .hero-portal-pills {
-  margin-bottom: 12px;
 }
 
 body.member-unlocked #hero-card .montey-spotlight {

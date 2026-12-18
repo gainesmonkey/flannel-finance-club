@@ -582,9 +582,7 @@ function launchMission(missionId) {
   const crew = CREW.find((c) => c.id === missionId);
   if (!crew) return;
   if (state.portal === "adults") {
-    state.portal = "teens";
-    saveState();
-    renderPortalChrome();
+    setPortal("teens");
   }
   if (!crew.freeMission && !state.unlocked) {
     openUnlockModal();
@@ -681,10 +679,28 @@ function renderAll() {
 
 function bindEvents() {
   document.addEventListener("click", (e) => {
+    const openPortalBtn = e.target.closest("[data-open-portal]");
+    if (openPortalBtn) {
+      setPortal(openPortalBtn.dataset.openPortal);
+      if (openPortalBtn.dataset.openView) {
+        cleanupStage();
+        document.getElementById("mission-stage").classList.add("hidden");
+        document.getElementById("mission-selector-grid").classList.remove("hidden");
+        switchView(openPortalBtn.dataset.openView);
+        return;
+      }
+    }
+
     const portalBtn = e.target.closest("button[data-portal]");
     if (portalBtn) {
       setPortal(portalBtn.dataset.portal);
-      return;
+      if (
+        !portalBtn.hasAttribute("data-nav") &&
+        !portalBtn.hasAttribute("data-launch-mission") &&
+        !portalBtn.hasAttribute("data-launch-lab")
+      ) {
+        return;
+      }
     }
 
     const navBtn = e.target.closest("[data-nav]");

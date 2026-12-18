@@ -227,16 +227,9 @@
               One zero-download family clubhouse with three dedicated portals: joyful money games for Kids (6 to 11), replayable timed arcade missions for Teens (12 to 17), and genuine After Hours Money Labs for Parents.
             </p>
 
-            <!-- Hero Quick Portal Switcher -->
-            <div class="hero-portal-pills">
-              <button class="hero-portal-btn" data-portal="kids">Kids (6 to 11)</button>
-              <button class="hero-portal-btn active" data-portal="teens">Teens (12 to 17)</button>
-              <button class="hero-portal-btn" data-portal="adults">After Hours: Adults</button>
-            </div>
-
             <div class="hero-actions">
-              <button class="btn btn-primary btn-lg" id="hero-buy-btn">Get Founding Family Pass ($29 One-Time)</button>
-              <button class="btn btn-secondary btn-lg" id="hero-play-free-btn">Play Mission 1 Free</button>
+              <button class="btn btn-primary btn-lg" id="hero-play-free-btn">Play Mission 1 Free</button>
+              <button class="btn btn-hero-outline btn-lg" id="hero-buy-btn">Get Founding Family Pass ($29)</button>
             </div>
             <div class="hero-trust">
               <span>One-time $29 whole-family pass</span>
@@ -254,6 +247,83 @@
             </div>
           </div>
         </div>
+
+        <!-- Always-Visible 3-Portal Showcase (Kids, Teens, After Hours Parents Lounge) -->
+        <section class="panel portals-showcase" id="all-portals-showcase" aria-labelledby="all-portals-heading">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow dark">All 3 Portals in One $29 Pass</span>
+              <h2 id="all-portals-heading" style="margin-bottom:4px;">Kids, Teens &amp; After Hours Parents Lounge</h2>
+              <p class="muted" style="margin:0;">Every portal lives inside one browser clubhouse with zero subscriptions. Jump straight into any age mission or parent money lab in one click.</p>
+            </div>
+          </div>
+
+          <div class="portals-showcase-grid">
+            <article class="portal-showcase-card">
+              <div class="showcase-card-top">
+                <span class="mission-badge-tag done">Ages 6 to 11</span>
+                <span class="showcase-free-pill">Mission 1 Free</span>
+              </div>
+              <h3>Kids Clubhouse</h3>
+              <p class="small-note">6 bright, zero-jargon money adventures with Montey, Mina, Ollie, Chico, Syd, and Gabe.</p>
+              <ul class="showcase-bullets">
+                <li><strong>FREE:</strong> Montey's Sneaky Coin Patrol</li>
+                <li>3-Jar Toy &amp; Treat Quest, Magic Banana Grove &amp; Cocoa Stand</li>
+              </ul>
+              <div class="showcase-actions">
+                <button class="btn btn-primary btn-block" data-open-portal="kids" data-launch-mission="montey">Play Kids Mission 1 Free</button>
+                <button class="btn btn-ghost btn-block" data-open-portal="kids" data-open-view="missions">View All 6 Kids Missions</button>
+              </div>
+            </article>
+
+            <article class="portal-showcase-card">
+              <div class="showcase-card-top">
+                <span class="mission-badge-tag">Ages 12 to 17</span>
+                <span class="showcase-free-pill">Mission 1 Free</span>
+              </div>
+              <h3>Teens Lounge</h3>
+              <p class="small-note">6 replayable timed arcade missions with high scores, S/A/B rank medals, and real-world traps.</p>
+              <ul class="showcase-bullets">
+                <li><strong>FREE:</strong> 60-Sec Bank Statement Takedown</li>
+                <li>50/30/20 Paycheck Balancer, Side Hustle Sim &amp; 24% APR Dodger</li>
+              </ul>
+              <div class="showcase-actions">
+                <button class="btn btn-primary btn-block" data-open-portal="teens" data-launch-mission="montey">Play Teens Mission 1 Free</button>
+                <button class="btn btn-ghost btn-block" data-open-portal="teens" data-open-view="missions">View All 6 Teens Missions</button>
+              </div>
+            </article>
+
+            <article class="portal-showcase-card after-hours-card">
+              <div class="showcase-card-top">
+                <span class="mission-badge-tag after-hours-tag">After Hours: Parents Lounge</span>
+                <span class="showcase-free-pill">Lab 1 Free</span>
+              </div>
+              <h3>4 Adult Money Labs Included</h3>
+              <p class="small-note">Real household calculators and parent playbooks built for after bedtime, included inside the $29 family pass.</p>
+              <div class="showcase-lab-list">
+                <button class="showcase-lab-btn" data-open-portal="adults" data-launch-lab="leak-audit">
+                  <span><strong>Household Leak Audit</strong> &amp; Cancel Hitlist</span>
+                  <span class="lab-chip free">FREE</span>
+                </button>
+                <button class="showcase-lab-btn" data-open-portal="adults" data-launch-lab="coast-fire">
+                  <span><strong>Coast-FIRE &amp; 529</strong> Time Machine</span>
+                  <span class="lab-chip">Lab 2</span>
+                </button>
+                <button class="showcase-lab-btn" data-open-portal="adults" data-launch-lab="debt-showdown">
+                  <span><strong>Debt Avalanche vs. Snowball</strong> Showdown</span>
+                  <span class="lab-chip">Lab 3</span>
+                </button>
+                <button class="showcase-lab-btn" data-open-portal="adults" data-launch-lab="money-playbook">
+                  <span><strong>Kid Money Scripts</strong> Playbook</span>
+                  <span class="lab-chip">Lab 4</span>
+                </button>
+              </div>
+              <div class="showcase-actions">
+                <button class="btn btn-secondary btn-block" data-open-portal="adults" data-open-view="missions">Open After Hours Parents Lounge</button>
+              </div>
+            </article>
+          </div>
+        </section>
 
         <!-- Daily Flannel Money Challenge -->
         <section class="panel daily-panel" id="daily-challenge-panel"></section>
@@ -307,6 +377,48 @@
             </div>
           </div>
           <div id="locker-grid" class="locker-grid"></div>
+        </section>
+
+        <!-- Clear Side-by-Side Free vs. $29 Founding Family Pass Comparison -->
+        <section class="panel compare-panel" id="free-vs-pass" aria-labelledby="compare-heading">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow dark">Side-by-Side Breakdown</span>
+              <h2 id="compare-heading" style="margin-bottom:4px;">What Is Free vs. Unlocked in the $29 Family Pass</h2>
+              <p class="muted" style="margin:0;">Test all 3 portals free with zero sign-up first, then unlock the entire household library once with zero subscriptions.</p>
+            </div>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-col-head">
+                <span class="compare-badge free">Free Preview</span>
+                <div class="compare-price"><strong>$0</strong><span>No account required</span></div>
+              </div>
+              <ul class="compare-list">
+                <li><strong>Kids Mission 1:</strong> Montey's Sneaky Coin Patrol (replayable)</li>
+                <li><strong>Teens Mission 1:</strong> 60-Sec Bank Statement Takedown (replayable)</li>
+                <li><strong>Parent Lab #1:</strong> Household Leak Audit &amp; Weekend Cancel Hitlist</li>
+                <li><strong>Daily Challenge:</strong> Daily Flannel Money Challenge across all 3 portals</li>
+                <li><strong>Primate Crew:</strong> Origin stories &amp; real wildlife field guides</li>
+                <li><strong>Gift Studio:</strong> Live Gift Certificate previewer</li>
+              </ul>
+            </div>
+
+            <div class="compare-col featured">
+              <div class="compare-col-head">
+                <span class="compare-badge pass">Founding Family Pass</span>
+                <div class="compare-price"><strong>$29</strong><span>One-time per household</span></div>
+              </div>
+              <ul class="compare-list">
+                <li><strong>Everything in Free Preview, PLUS:</strong></li>
+                <li><strong>All 6 Kids Missions (Ages 6 to 11):</strong> Coin Patrol, 3-Jar Quest, Banana Grove, Cocoa Stand, Needs vs. Wants &amp; Patience</li>
+                <li><strong>All 6 Teens Arcade Missions (Ages 12 to 17):</strong> High scores &amp; S/A/B rank medals</li>
+                <li><strong>All 4 After Hours Adult Labs:</strong> Leak Audit, Coast-FIRE &amp; 529 Time Machine, Debt Avalanche vs. Snowball, Kid Money Scripts</li>
+                <li><strong>Banana Coin Locker &amp; Titles:</strong> Unlockable Clubhouse titles &amp; streaks</li>
+                <li><strong>Printable Gift Certificate:</strong> High-res PNG download + print-ready PDF + all 2027 drops</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         <!-- Founding Offer Box -->
