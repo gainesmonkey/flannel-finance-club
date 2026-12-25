@@ -332,8 +332,8 @@ function runKidsMina({ body, crew, portal, bestScore, onComplete }) {
     }
   ];
 
-  let spend = 10;
   let save = 15;
+  let spend = 10;
   let give = 5;
   let phase = "fill";
   let rounds = [];
@@ -342,8 +342,8 @@ function runKidsMina({ body, crew, portal, bestScore, onComplete }) {
   let feedback = "";
 
   function reset() {
-    spend = 10;
     save = 15;
+    spend = 10;
     give = 5;
     phase = "fill";
     rounds = pickRandom(SCENARIO_POOL, 3);
@@ -362,16 +362,16 @@ function runKidsMina({ body, crew, portal, bestScore, onComplete }) {
         <p><strong>Mina's Quest:</strong> You just earned <strong>$30</strong> in birthday and chore coins! Fill all three colorful glass jars so they add up to <strong>$30</strong> and every jar gets at least $5.</p>
         <div class="jars-visual-grid">
           <div class="jar-card">
-            <div class="jar-glass"><div class="jar-fill jar-spend" style="height:${Math.min(100, (spend / 30) * 100)}%"></div></div>
-            <strong>Spend Jar: $${spend}</strong>
-            <span class="small-note">Ice Cream & Fun Treats</span>
-            <input type="range" id="k-spend" min="0" max="30" step="5" value="${spend}" />
-          </div>
-          <div class="jar-card">
             <div class="jar-glass"><div class="jar-fill jar-save" style="height:${Math.min(100, (save / 30) * 100)}%"></div></div>
             <strong>Save Jar: $${save}</strong>
             <span class="small-note">Dream Toy Goal</span>
             <input type="range" id="k-save" min="0" max="30" step="5" value="${save}" />
+          </div>
+          <div class="jar-card">
+            <div class="jar-glass"><div class="jar-fill jar-spend" style="height:${Math.min(100, (spend / 30) * 100)}%"></div></div>
+            <strong>Spend Jar: $${spend}</strong>
+            <span class="small-note">Ice Cream & Fun Treats</span>
+            <input type="range" id="k-spend" min="0" max="30" step="5" value="${spend}" />
           </div>
           <div class="jar-card">
             <div class="jar-glass"><div class="jar-fill jar-give" style="height:${Math.min(100, (give / 30) * 100)}%"></div></div>
@@ -383,8 +383,8 @@ function runKidsMina({ body, crew, portal, bestScore, onComplete }) {
         <p><strong>Coins Placed:</strong> $${total} / $30 ${valid ? "(Balanced & Ready!)" : "(Adjust sliders so all 3 jars total $30 and each has $5+)"}</p>
         <button class="btn btn-primary" id="k-lock-jars" ${valid ? "" : "disabled"}>Lock In My 3 Jars!</button>
       `;
-      body.querySelector("#k-spend").addEventListener("input", (e) => { spend = Number(e.target.value); draw(); });
       body.querySelector("#k-save").addEventListener("input", (e) => { save = Number(e.target.value); draw(); });
+      body.querySelector("#k-spend").addEventListener("input", (e) => { spend = Number(e.target.value); draw(); });
       body.querySelector("#k-give").addEventListener("input", (e) => { give = Number(e.target.value); draw(); });
       body.querySelector("#k-lock-jars").addEventListener("click", () => { phase = "quiz"; draw(); });
       return;
@@ -394,8 +394,8 @@ function runKidsMina({ body, crew, portal, bestScore, onComplete }) {
       const q = rounds[idx];
       body.innerHTML = `
         <div class="meter-bar-grid">
-          <div class="stat-box"><span>Spend Jar</span><strong>$${spend}</strong></div>
           <div class="stat-box"><span>Save Jar</span><strong>$${save}</strong></div>
+          <div class="stat-box"><span>Spend Jar</span><strong>$${spend}</strong></div>
           <div class="stat-box"><span>Give Jar</span><strong>$${give}</strong></div>
         </div>
         <span class="eyebrow dark">Quest Choice ${idx + 1} of ${rounds.length}</span>
@@ -440,7 +440,7 @@ function runKidsMina({ body, crew, portal, bestScore, onComplete }) {
       score,
       bestScore,
       rank,
-      summaryText: `You split $30 cleanly into Spend ($${spend}), Save ($${save}), and Give ($${give}), and crushed all 3 Quest decisions!`,
+      summaryText: `You split $30 cleanly into Save ($${save}), Spend ($${spend}), and Give ($${give}), and crushed all 3 Quest decisions!`,
       replayLabel: "Play New 3-Jar Quest"
     });
     body.querySelector("#mission-replay-btn").addEventListener("click", reset);

@@ -17,7 +17,7 @@ export const DAILY_CHALLENGES = {
       question: "You earn $10 walking your neighbor's dog. You want a $4 snack now and a $24 board game later. How should you split it?",
       options: [
         { text: "Spend all $10 on snacks today.", ok: false, tip: "Tasty for 5 minutes, but your board game jar stays empty." },
-        { text: "Put $4 in Spend, $5 in Save, and $1 in Give.", ok: true, tip: "Classic 3-Jar balance! Fun today AND progress toward your goal." },
+        { text: "Put $5 in Save, $4 in Spend, and $1 in Give.", ok: true, tip: "Classic 3-Jar balance! Fun today AND progress toward your goal." },
         { text: "Hide the $10 under a couch cushion and forget it.", ok: false, tip: "Give every dollar a clear jar so it works for you." }
       ]
     },
@@ -228,7 +228,7 @@ export const LOCKER_ITEMS = [
     name: "3-Jar Captain",
     badge: "Gold Jar Crest",
     cost: 175,
-    desc: "Mina's personal stamp of approval for Spend, Save, and Give mastery."
+    desc: "Mina's personal stamp of approval for Save, Spend, and Give mastery."
   },
   {
     id: "title-compound-legend",

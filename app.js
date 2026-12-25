@@ -7,9 +7,10 @@ import { initCertificateStudio } from "./gift-cert.js";
 // Live $29 Founding Family Pass checkout (hosted in GHL on join.flannelfinanceclub.com)
 const STRIPE_CHECKOUT_URL = "https://join.flannelfinanceclub.com/founding-family";
 const REF_STORAGE_KEY = "ffc_ref";
+const AM_ID_STORAGE_KEY = "ffc_am_id";
 // Optional GHL webhook URL for parent-only lead capture (default null, ready to drop in anytime)
 window.FFC_GHL_WEBHOOK_URL = window.FFC_GHL_WEBHOOK_URL ?? "https://services.leadconnectorhq.com/hooks/7U7d7pzAlhgPutDgbmiU/webhook-trigger/LQAuVnt6cvtUVvRVjtIL";
-const VALID_CODES = new Set(["FLANNEL2026", "MONTEY2026", "CHRISTMAS2026"]);
+const VALID_CODES = new Set(["NEWYEAR2027", "MONTEY2026", "CHRISTMAS2026"]);
 const STORAGE_KEY = "flannel_finance_club_v2";
 const LEGACY_STORAGE_KEY = "flannel_finance_club_v1";
 
@@ -154,6 +155,10 @@ function captureCreatorRef() {
     if (ref) {
       localStorage.setItem(REF_STORAGE_KEY, ref);
     }
+    const amId = (params.get("am_id") || "").trim();
+    if (amId) {
+      localStorage.setItem(AM_ID_STORAGE_KEY, amId);
+    }
   } catch {}
 }
 
@@ -165,20 +170,46 @@ function getStoredRef() {
   }
 }
 
+function getStoredAmId() {
+  try {
+    return (localStorage.getItem(AM_ID_STORAGE_KEY) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
 function getCheckoutUrl(baseUrl = STRIPE_CHECKOUT_URL) {
   const ref = getStoredRef();
-  if (!ref) return baseUrl;
-  const sep = baseUrl.includes("?") ? "&" : "?";
-  return `${baseUrl}${sep}ref=${encodeURIComponent(ref)}`;
+  const amId = getStoredAmId();
+  if (!ref && !amId) return baseUrl;
+  try {
+    const u = new URL(baseUrl, window.location.origin);
+    if (amId && !u.searchParams.has("am_id")) {
+      u.searchParams.set("am_id", amId);
+    }
+    if (ref && !u.searchParams.has("ref")) {
+      u.searchParams.set("ref", ref);
+    }
+    return u.toString();
+  } catch {
+    const qp = [];
+    if (amId && !baseUrl.includes("am_id=")) qp.push(`am_id=${encodeURIComponent(amId)}`);
+    if (ref && !baseUrl.includes("ref=")) qp.push(`ref=${encodeURIComponent(ref)}`);
+    if (!qp.length) return baseUrl;
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    return `${baseUrl}${sep}${qp.join("&")}`;
+  }
 }
 
 function syncOutboundCheckoutLinks() {
   const ref = getStoredRef();
-  if (!ref) return;
+  const amId = getStoredAmId();
+  if (!ref && !amId) return;
   document.querySelectorAll('a[href*="join.flannelfinanceclub.com/founding-family"]').forEach((a) => {
     const rawHref = a.getAttribute("href") || "";
-    if (!rawHref.includes("ref=")) {
-      a.setAttribute("href", getCheckoutUrl(rawHref));
+    const nextHref = getCheckoutUrl(rawHref);
+    if (nextHref !== rawHref) {
+      a.setAttribute("href", nextHref);
     }
   });
 }
@@ -792,7 +823,7 @@ const DINNER_TABLE_PROMPTS = [
   {
     tier: "Ages 6 to 9: Curious Coin Explorers",
     prompts: [
-      "If you found $10 on the sidewalk, how much would you Spend, Save, and Give, and why?",
+      "If you found $10 on the sidewalk, how much would you Save, Spend, and Give, and why?",
       "What is something we bought this week that was a Need, and something that was a Want?",
       "Why do you think the same box of cereal costs more at one store than another?",
       "If you could open a mini-business in our driveway this weekend, what would you sell?",
@@ -915,7 +946,8 @@ function initAdultsLeadCapture() {
           email,
           adultConfirmed: true,
           tag: "ffc-parent-lead",
-          ref: getStoredRef() || ""
+          ref: getStoredRef() || "",
+          am_id: getStoredAmId() || ""
         })
       }).catch(() => {});
     }

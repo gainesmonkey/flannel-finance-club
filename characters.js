@@ -63,10 +63,10 @@ export const CREW = [
     freeMission: false,
     catchphrase: "Give every dollar a job before it wanders off to buy overpriced nachos.",
     originStory:
-      "Mina once ran logistics for a 400-monkey music festival where somebody blew the entire lighting budget on artisanal mango smoothies before soundcheck. She seized the clipboard, sorted the remaining cash into three mason jars labeled Spend, Save, and Give, and saved the headline show. Word spread north, and Montey bribed her with a vintage navy-and-gold flannel jacket and a permanent corner desk in the cedar treehouse.",
+      "Mina once ran logistics for a 400-monkey music festival where somebody blew the entire lighting budget on artisanal mango smoothies before soundcheck. She seized the clipboard, sorted the remaining cash into three mason jars labeled Save, Spend, and Give, and saved the headline show. Word spread north, and Montey bribed her with a vintage navy-and-gold flannel jacket and a permanent corner desk in the cedar treehouse.",
     missionTitle: "The 50/30/20 Paycheck Balancer",
     badgeName: "Budget Boss Badge",
-    superpowerTitle: "Spend, Save, and Give Strategist",
+    superpowerTitle: "Save, Spend, and Give Strategist",
     superpowerDesc:
       "Turns any allowance, birthday cash, or paycheck into a calm plan so you can enjoy today while still building tomorrow.",
     portals: {
@@ -74,9 +74,9 @@ export const CREW = [
         missionTitle: "Mina's 3-Jar Toy & Treat Quest",
         badgeName: "3-Jar Boss Badge",
         superpowerDesc:
-          "Fills colorful Spend, Save, and Give glass jars so kids can grab a fun treat, save for a dream toy, and help someone in need.",
+          "Fills colorful Save, Spend, and Give glass jars so kids can grab a fun treat, save for a dream toy, and help someone in need.",
         dinnerPrompt:
-          "Ask your kid: If Grandma handed you $30 today, how many dollars would you drop into Spend, Save, and Give?"
+          "Ask your kid: If Grandma handed you $30 today, how many dollars would you drop into Save, Spend, and Give?"
       },
       teens: {
         missionTitle: "Mina's 50/30/20 Real-Life Paycheck Balancer",
@@ -98,10 +98,10 @@ export const CREW = [
       wildTrait:
         "The world's largest monkeys, famous for bright colors and organized troops of hundreds moving together in harmony.",
       moneyLink:
-        "Mina keeps her whole troop organized with clear roles, the same way Spend, Save, and Give jars give every dollar a job."
+        "Mina keeps her whole troop organized with clear roles, the same way Save, Spend, and Give jars give every dollar a job."
     },
     dinnerPrompt:
-      "Ask your kid: If someone handed you $50 today, how much would you put in Spend, Save, and Give, and what are you saving toward?"
+      "Ask your kid: If someone handed you $50 today, how much would you put in Save, Spend, and Give, and what are you saving toward?"
   },
   {
     id: "ollie",

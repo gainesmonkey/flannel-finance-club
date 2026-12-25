@@ -101,7 +101,7 @@ export function initCertificateStudio(isUnlockedFn = () => false) {
     ctx.fillStyle = theme.accent;
     ctx.font = "700 28px 'Plus Jakarta Sans', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("OFFICIAL CHRISTMAS 2026 FOUNDING FAMILY GIFT CERTIFICATE", w / 2, 180);
+    ctx.fillText("OFFICIAL FOUNDING FAMILY GIFT CERTIFICATE", w / 2, 180);
 
     ctx.fillStyle = "#2a1d15";
     ctx.font = "700 72px 'Fredoka', sans-serif";
@@ -229,7 +229,7 @@ export function initCertificateStudio(isUnlockedFn = () => false) {
     if (!isUnlockedFn()) return;
     const link = document.createElement("a");
     const safeName = (recipientEl.value.trim() || "Family").replace(/[^a-z0-9]/gi, "_");
-    link.download = `Flannel_Finance_Christmas_Gift_${safeName}.png`;
+    link.download = `Flannel_Finance_Gift_Certificate_${safeName}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   });

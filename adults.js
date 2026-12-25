@@ -731,14 +731,14 @@ function renderMoneyPlaybookLab(body, onComplete) {
   const DINNER_PROMPTS = {
     kids: [
       "If you opened a lemonade or hot cocoa stand this Saturday, what would you name it and what would one cup cost?",
-      "If someone gave you $20 today, how much would you put into Spend, Save, and Give?",
+      "If someone gave you $20 today, how much would you put into Save, Spend, and Give?",
       "What is a toy you wanted two months ago that you totally forgot about now?",
       "Would you rather have $10 today or a magic jar that doubles your coins if you wait until next Sunday?",
       "What is one helpful job around the house you think is worth earning extra coins for?"
     ],
     teens: [
       "What is the sneakier money leak for people our age: monthly app subscriptions or daily food delivery?",
-      "If you got a $500 bonus tomorrow, how would you split it between fun today, savings, and investing?",
+      "If you got a $500 bonus tomorrow, how would you split it between savings, investing, and fun today?",
       "Why do car dealers talk about monthly payments instead of the total price of the car?",
       "If you could launch a weekend side hustle for under $30 in supplies, what problem would you solve?",
       "What is one purchase you made this year that was 100% worth it, and one you would return in a heartbeat?"
